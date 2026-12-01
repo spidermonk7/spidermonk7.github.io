@@ -9,7 +9,7 @@
       {{ with $img }}{{ $image := .Resize "1200x webp" }}<img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" alt="Research overview for {{ $paper.Title }}">{{ end }}
     </a>
     <div class="pf-paper-copy">
-      <div class="pf-meta"><span>{{ .Params.publication_short }}{{ if not (in .Params.publication_short (.Date.Format "2006")) }} · {{ .Date.Format "2006" }}{{ end }}</span></div>
+      <div class="pf-meta"><span>{{ .Params.publication_short }}</span></div>
       <h3><a href="{{ .RelPermalink }}">{{ if $home }}{{ .Params.card_title | default .Title }}{{ else }}{{ .Title }}{{ end }}</a></h3>
       {{ if not $home }}<p class="pf-authors">{{ range $i,$author := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $author "admin" }}<strong>Shaoyang Cui</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>{{ end }}
       <p>{{ .Params.card_summary | default .Params.summary }}</p>
