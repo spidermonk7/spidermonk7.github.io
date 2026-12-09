@@ -1,0 +1,87 @@
+/* Small schematic illustrations around the existing hero scene. */
+.pf-neuro-sketches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 2vw, 24px);
+  align-items: end;
+  width: min(540px, calc(100% - 32px));
+  margin: 12px auto 0;
+  order: 8;
+  pointer-events: none;
+}
+
+.pf-neuro-sketch {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  opacity: .86;
+}
+
+.pf-neuro-sketch--worm img { margin-block-end: -8%; filter: brightness(1.22); }
+.pf-neuro-sketch--fish img { margin-block-end: -16%; filter: brightness(1.25); }
+
+.pf-neuro-sketch figcaption {
+  position: relative;
+  margin-top: 3px;
+  color: #bfaa8b;
+  font-size: 10px;
+  letter-spacing: .055em;
+  line-height: 1.4;
+}
+
+@media (min-width: 901px) and (max-width: 1179px) {
+  .pf-neuro-sketches {
+    position: absolute;
+    z-index: 1;
+    top: 22px;
+    right: 5%;
+    width: 43%;
+    margin: 0;
+    gap: 10px;
+  }
+
+  .pf-neuro-sketch {
+    background: radial-gradient(ellipse at 50% 49%, #060606 0%, #060606ed 43%, transparent 73%);
+  }
+}
+
+@media (min-width: 1180px) {
+  .pf-neuro-sketches {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: auto;
+    margin: 0;
+  }
+
+  .pf-neuro-sketch {
+    position: absolute;
+    width: clamp(136px, 11.5vw, 184px);
+    background: radial-gradient(ellipse at 50% 52%, #060606 0%, #060606e6 42%, transparent 72%);
+  }
+
+  .pf-neuro-sketch--fly { top: 6%; left: 45.5%; }
+  .pf-neuro-sketch--worm { bottom: 12.5%; left: 43.5%; }
+  .pf-neuro-sketch--fish { top: 8%; right: 3%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-neuro-sketch {
+      animation: pf-neuro-drift 13s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    .pf-neuro-sketch--worm { animation-delay: -4s; animation-duration: 17s; }
+    .pf-neuro-sketch--fish { animation-delay: -8s; animation-duration: 15s; }
+    .pf-amber-hero[data-amber-active="true"][data-amber-paused="false"] .pf-neuro-sketch {
+      animation-play-state: running;
+    }
+  }
+}
+
+@keyframes pf-neuro-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(2px, -7px, 0); }
+}
+
+@media print { .pf-neuro-sketches { display: none; } }
