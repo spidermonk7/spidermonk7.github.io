@@ -4,9 +4,14 @@ card_title: VidNum
 card_summary: "A diagnostic benchmark for video-grounded numerical reasoning in vision-language models."
 authors:
   - admin
-  - Lingbei Meng
   - Yaodi Luo
   - Peize He
+  - Lingbei Meng
+author_notes:
+  - ""
+  - ""
+  - ""
+  - "Corresponding author"
 date: 2026-12-01
 publication_types: ["paper-conference"]
 publication: "AAAI 2027 Main Track (accepted)"
