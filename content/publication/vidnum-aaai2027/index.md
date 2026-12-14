@@ -7,11 +7,6 @@ authors:
   - Yaodi Luo
   - Peize He
   - Lingbei Meng
-author_notes:
-  - ""
-  - ""
-  - ""
-  - "Corresponding author"
 date: 2026-12-01
 publication_types: ["paper-conference"]
 publication: "AAAI 2027 Main Track (accepted)"
@@ -30,7 +25,7 @@ aliases:
   - /ongoing-projects/vidnum-1-4k/
 ---
 
-Accepted to the **AAAI 2027 Main Track**.
+Accepted to the **AAAI 2027 Main Track**. Lingbei Meng is the corresponding author.
 
 VidNum evaluates how vision-language models identify, track, and combine quantitative evidence across video frames. Its 1,167 manually curated and independently verified questions cover direct enumeration, counting under constraints, and compositional reasoning. Question-level annotations help pinpoint where models struggle.
 
