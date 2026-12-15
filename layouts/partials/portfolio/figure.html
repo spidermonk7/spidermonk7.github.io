@@ -1,0 +1,4 @@
+{{- $title := .Params.card_title | default .Title -}}
+{{- $img := .Resources.GetMatch (.Params.image.filename | default "featured.jpg") -}}
+{{- if not $img }}{{ $img = .Resources.GetMatch "featured.png" }}{{ end -}}
+{{ partial "portfolio/image-viewer.html" (dict "image" $img "title" $title) }}

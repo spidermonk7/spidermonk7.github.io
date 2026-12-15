@@ -1,0 +1,1 @@
+<p class="pf-authors">{{ range $i,$author := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $author "admin" }}<strong>Shaoyang Cui</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</p>

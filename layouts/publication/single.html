@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="dark" data-pf-theme="dark">
+<head>
+  {{ partial "portfolio/head.html" . }}
+  <meta name="citation_title" content="{{ .Title }}">
+  {{ range .Params.authors }}<meta name="citation_author" content="{{ if eq . "admin" }}Shaoyang Cui{{ else }}{{ . }}{{ end }}">{{ end }}
+  {{ with .Params.doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+  {{ with .Params.url_pdf }}<meta name="citation_pdf_url" content="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ $.Permalink }}{{ . }}{{ end }}">{{ end }}
+</head>
+<body class="pf-site" id="top">
+{{ partial "portfolio/nav.html" . }}
+<main id="main" class="pf-wrap pf-page-main pf-publication">
+  <header class="pf-page-intro">
+    <a class="pf-text-link" href="/#publications">{{ partial "portfolio/icon.html" "back" }} Publications</a>
+    <div class="pf-meta">{{ .Params.publication_short }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ partial "portfolio/authors.html" . }}
+    {{ partial "portfolio/paper-links.html" (dict "paper" . "compact" false) }}
+  </header>
+  <div class="pf-study">
+    <aside>{{ partial "portfolio/figure.html" . }}</aside>
+    <article class="pf-prose">
+      {{ .Content }}
+      {{ with .Params.abstract }}<details><summary>Abstract</summary><p>{{ . }}</p></details>{{ end }}
+    </article>
+  </div>
+</main>
+{{ partial "portfolio/footer.html" . }}
+</body></html>

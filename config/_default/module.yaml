@@ -23,3 +23,6 @@ mounts:
     target: layouts
   - source: assets
     target: assets
+  # Let Hugo optimize and fingerprint the portfolio assets at build time.
+  - source: static/portfolio
+    target: assets/profile

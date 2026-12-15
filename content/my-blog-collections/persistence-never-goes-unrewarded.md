@@ -1,7 +1,9 @@
 ---
-title: "日拱一卒,功不唐捐"
+title: "日拱一卒，功不唐捐"
 date: 2026-03-22
 type: landing
+layout: collection
+collection_folder: post
 summary: "Persistence never goes unrewarded."
 
 design:

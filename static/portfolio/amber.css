@@ -1,101 +1,96 @@
-/* Identity is foreground; the interactive hologram stays in the background. */
-.pf-amber-hero { position: relative; isolation: isolate; min-height: 700px; height: min(820px,calc(100svh - 86px)); background: var(--pf-bg); }
-.pf-hero-amber { display: flex; align-items: center; height: 100%; padding-block: 44px 76px; pointer-events: none; }
-.pf-hero-amber::before { display: none; }
-.pf-hero-amber .pf-hero-copy { width: 48%; max-width: 580px; pointer-events: auto; }
-.pf-hero-amber h1 { font-size: clamp(66px,6vw,82px); line-height: 1.05; letter-spacing: -.04em; color: var(--pf-ink); }
-.pf-profile-overview { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 25px; align-items: center; margin-top: 25px; }
-.pf-profile-photo { position: relative; width: 150px; height: 180px; overflow: hidden; border-radius: 3px; border: 1px solid #4c3e29; background: #17130e; }
-.pf-profile-photo>img { position: absolute; width: 180%; max-width: none; height: auto; left: -83%; top: -16%; }
-.pf-profile-affiliations { display: grid; gap: 22px; }
-.pf-profile-affiliation { display: grid; gap: 4px; }
-.pf-profile-institution { font-size: 17px; font-weight: 500; color: #ece7dd; line-height: 1.4; }
-.pf-profile-institution:hover { color: var(--pf-blue); }
-.pf-profile-role { font-size: 13px; line-height: 1.6; color: #c2b7a8; }
-.pf-profile-department { font-size: 12px; line-height: 1.6; color: #9e988f; max-width: 270px; }
-.pf-profile-contact { margin-top: 23px; }
-.pf-profile-icons { display: flex; align-items: center; gap: 8px; margin-left: -8px; }
-.pf-profile-icons>a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; color: #c7bdad; border-radius: 4px; transition: color .2s; }
-.pf-profile-icons>a:hover,.pf-profile-icons>a:focus-visible { color: #f0c885; }
-.pf-profile-icons svg { display: block; width: 23px; height: 23px; }
-.pf-profile-tagline { margin-top: 23px !important; font: 400 26px/1.25 var(--pf-display); letter-spacing: -.015em; }
-.pf-profile-tagline em { color: #e6b775; font-weight: 400; }
-.pf-hero-amber .pf-hero-intro { max-width: 430px; margin-top: 10px !important; font-size: 14px; line-height: 1.85; color: #a9a39b; }
-.pf-hero-amber .pf-hero-actions { margin-top: 22px; }
-.pf-amber-scene { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
-.pf-amber-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#060606 0%,#060606d9 26%,#06060600 48%); }
-.pf-amber-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.pf-amber-canvas:active, .pf-amber-canvas.is-dragging { cursor: grabbing; }
-.pf-amber-canvas:focus-visible { outline: 1px solid #bb894b; outline-offset: -8px; }
-.pf-amber-fallback { position: absolute; width: min(50%,700px); height: auto; left: 72%; top: 48%; transform: translate(-50%,-50%); pointer-events: none; }
-.pf-amber-ready .pf-amber-fallback { display: none; }
-.pf-amber-controls { display: none; position: absolute; z-index: 3; bottom: 16px; left: 50%; transform: translateX(-50%); justify-content: flex-end; pointer-events: none; }
-.pf-amber-ready .pf-amber-controls { display: flex; }
-.pf-amber-controls-inner { display: flex; align-items: center; justify-content: center; gap: 14px; width: 50%; pointer-events: auto; }
-.pf-amber-drag-hint { font-size: 10px; letter-spacing: .04em; color: #a68c68; margin-right: 10px; }
-.pf-amber-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; min-width: 68px; min-height: 44px; padding: 0 8px; border-radius: 3px; background: transparent; color: #bba98e; font-size: 11px; cursor: pointer; transition: color .2s,background .2s; }
-.pf-amber-controls button:hover { color: #f4d4a2; background: #dca2570a; }
-.pf-amber-controls button>span[aria-hidden] { font-size: 16px; line-height: 1; }
-.pf-enter .pf-profile-overview,.pf-enter .pf-profile-contact { animation: pf-arrive .8s .10s both; }
-@media(max-width:1100px) {
-  .pf-amber-hero { min-height: 670px; }
-  .pf-hero-amber .pf-hero-copy { width: 47%; }
-  .pf-hero-amber h1 { font-size: 66px; }
-  .pf-profile-overview { grid-template-columns: 132px minmax(0,1fr); gap: 20px; }
-  .pf-profile-photo { width: 132px; height: 164px; }
-  .pf-profile-institution { font-size: 16px; }
-  .pf-profile-role { font-size: 12px; }
-  .pf-profile-department { font-size: 11px; }
-  .pf-profile-tagline { font-size: 24px; }
-  .pf-hero-amber .pf-hero-intro { max-width: 360px; }
-  .pf-amber-controls-inner { gap: 8px; }
-  .pf-amber-drag-hint { margin-right: 0; }
+.pf-amber-hero { overflow: clip; background: radial-gradient(ellipse 39% 75% at 71% 49%,#311f0e57,transparent 90%); }
+.pf-hero { display: grid; grid-template-columns: 49% 51%; align-items: center; padding-block: clamp(28px,3.8vh,54px) clamp(34px,4.6vh,64px); }
+.pf-hero-copy { z-index: 1; padding-block: 20px; }
+.pf-kicker { display: flex; align-items: center; gap: 13px; font-size: 12px; letter-spacing: .15em; }
+.pf-kicker::before { content: ''; width: 29px; height: 1px; background: var(--pf-blue); }
+.pf-kicker span { color: #85653e; }
+.pf-hero h1 { font-size: clamp(60px,6.65vw,94px); line-height: 1.03; letter-spacing: -.061em; margin: 25px 0 8px -3px; white-space: nowrap; }
+.pf-hero h1 em { font-weight: 400; color: var(--pf-blue); letter-spacing: -.058em; }
+.pf-profile-tagline { color: #d2cdc5; font: 400 clamp(21px,2vw,28px)/1.35 var(--pf-display); letter-spacing: -.02em; }
+.pf-profile-tagline em { font-weight: 400; color: var(--pf-ink); }
+.pf-profile-overview { display: grid; grid-template-columns: clamp(147px,12.3vw,178px) minmax(0,1fr); gap: clamp(20px,2vw,30px); align-items: center; margin-top: 36px; }
+.pf-profile-affiliations { display: grid; gap: 20px; }
+.pf-profile-affiliation { display: grid; gap: 3px; font-size: 14px; color: #c7c3bd; line-height: 1.5; }
+.pf-profile-affiliation .pf-institution { color: var(--pf-ink); font-size: 18px; line-height: 1.45; font-weight: 500; letter-spacing: -.025em; width: fit-content; }
+.pf-institution .pf-icon { color: #b39a78; width: 14px; height: 14px; margin-left: 3px; vertical-align: 0; }
+.pf-profile-affiliation .pf-department { color: #a29e96; font-size: 12px; }
+/* Keep the interactive drawing and its controls within their own footprint. */
+.pf-model { position: relative; width: 100%; aspect-ratio: 1.095; isolation: isolate; }
+.pf-amber-scene { position: absolute; inset: -2% 0 4%; }
+.pf-amber-scene::before,.pf-amber-scene::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none; z-index: -1; }
+.pf-amber-scene::before { width: 87%; aspect-ratio: 1; border: 1px solid #c9985126; }
+.pf-amber-scene::after { width: 90%; aspect-ratio: 1; border: 1px dashed #e2a14622; }
+.pf-amber-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.pf-amber-canvas.is-dragging { cursor: grabbing; }
+.pf-amber-fallback { position: absolute; width: 79%; left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.pf-amber-ready .pf-amber-fallback,.pf-amber-hero:not(.pf-amber-ready) #pf-amber-help { display: none; }
+.pf-amber-controls { display: flex; align-items: center; justify-content: center; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); gap: 2px; white-space: nowrap; color: #c1ad92; }
+.pf-amber-hero:not(.pf-amber-ready) .pf-amber-controls { visibility: hidden; }
+.pf-amber-drag-hint,.pf-amber-controls button { display: inline-flex; align-items: center; justify-content: center; }
+.pf-amber-drag-hint { gap: 8px; font-size: 11px; letter-spacing: .02em; }
+.pf-amber-drag-hint::after { content: ''; width: 1px; height: 13px; background: #453a2b; margin: 0 5px 0 10px; }
+.pf-amber-drag-hint svg { width: 18px; height: 18px; }
+.pf-amber-controls button { width: 38px; height: 40px; border-radius: 50%; }
+.pf-amber-controls button:hover { color: var(--pf-blue); background: #d6aa6110; }
+.pf-amber-controls button[aria-pressed=true] .pf-pause,.pf-amber-controls button[aria-pressed=false] .pf-play { display: none; }
+@media(max-width:1150px) {
+  .pf-profile-overview { margin-top: 30px; grid-template-columns: 30% minmax(0,1fr); }
+  .pf-profile-photo { aspect-ratio: .74; }
+  .pf-profile-affiliations { gap: 14px; }
+  .pf-profile-affiliation .pf-institution { font-size: 16px; }
+  .pf-profile-affiliation { font-size: 13px; }
+  .pf-profile-affiliation .pf-department { font-size: 11.5px; }
+  .pf-profile-icons { gap: 9px; }
+  .pf-profile-icons>a { width: 39px; height: 39px; }
+  .pf-kicker { font-size: 11px; }
 }
-@media(max-width:900px) {
-  .pf-amber-hero { display: grid; grid-template-columns: minmax(0,1fr); height: auto; min-height: 0; padding-top: 38px; padding-bottom: 30px; gap: 0; }
-  .pf-hero-amber, .pf-hero-amber .pf-hero-copy { display: contents; }
-  .pf-hero-amber h1 { order: 0; width: calc(100% - 40px); margin-inline: auto; font-size: clamp(46px,9vw,76px); pointer-events: auto; }
-  .pf-profile-overview { order: 1; width: calc(100% - 40px); margin: 24px auto 0; grid-template-columns: 150px minmax(0,1fr); gap: 25px; }
-  .pf-profile-photo { width: 150px; height: 180px; }
-  .pf-profile-institution { font-size: 17px; }
-  .pf-profile-role { font-size: 13px; }
-  .pf-profile-department { font-size: 12px; }
-  .pf-profile-contact { order: 2; width: calc(100% - 40px); margin: 22px auto 0; }
-  .pf-profile-tagline { order: 3; width: calc(100% - 40px); margin: 24px auto 0 !important; font-size: 27px; }
-  .pf-hero-amber .pf-hero-intro { order: 4; width: calc(100% - 40px); max-width: none; margin: 10px auto 0 !important; font-size: 14px; }
-  .pf-hero-amber .pf-hero-actions { order: 5; width: calc(100% - 40px); margin: 22px auto 10px; }
-  .pf-amber-scene { order: 6; z-index: auto; position: relative; height: min(500px,104vw); margin-top: 12px; }
-  .pf-amber-scene::after { display: none; }
-  .pf-amber-fallback { width: 92%; max-width: 500px; left: 50%; top: 50%; }
-  .pf-amber-controls { order: 7; position: static; width: calc(100% - 40px); transform: none; margin: -8px auto 0; justify-content: center; }
-  .pf-amber-controls-inner { width: auto; gap: 14px; }
+@media(max-width:970px) {
+  .pf-hero { grid-template-columns: 52% 48%; }
+  .pf-hero h1 { font-size: 6.9vw; }
+  .pf-profile-overview { gap: 16px; }
+  .pf-profile-affiliations { gap: 12px; }
+  .pf-profile-affiliation { font-size: 12px; }
+  .pf-profile-affiliation .pf-institution { font-size: 15px; }
+  .pf-profile-tagline { font-size: 21px; }
+  .pf-profile-icons { gap: 10px; }
+  .pf-profile-icons>a { width: 38px; height: 38px; }
+  .pf-amber-controls { bottom: -26px; }
 }
-@media(max-width:600px) {
-  .pf-amber-hero { padding-top: 32px; }
-  .pf-hero-amber h1 { font-size: clamp(44px,12vw,64px); }
-  .pf-profile-overview { grid-template-columns: 112px minmax(0,1fr); gap: 19px; margin-top: 23px; }
-  .pf-profile-photo { width: 112px; height: 142px; }
-  .pf-profile-affiliations { gap: 17px; }
-  .pf-profile-institution { font-size: 15px; }
-  .pf-profile-role { font-size: 12px; }
-  .pf-profile-department { font-size: 11px; }
-  .pf-profile-contact { margin-top: 19px; }
-  .pf-profile-tagline { font-size: 25px; margin-top: 18px !important; }
+@media(max-width:760px) {
+  .pf-amber-hero { background: radial-gradient(ellipse 70% 32% at 50% 74%,#311f0e57,transparent 90%); }
+  .pf-hero { grid-template-columns: minmax(0,1fr); gap: 4px; max-width: 520px; padding: 36px 0 44px; }
+  .pf-hero-copy { padding: 0; }
+  .pf-hero h1 { font-size: clamp(46px,13.3vw,77px); margin: 19px 0 6px -1px; }
+  .pf-kicker { gap: 10px; font-size: 10px; letter-spacing: .13em; }
+  .pf-kicker::before { width: 21px; }
+  .pf-profile-tagline { font-size: clamp(19px,5.4vw,25px); }
+  .pf-profile-overview { grid-template-columns: 32% minmax(0,1fr); gap: 19px; margin-top: 24px; }
+  .pf-profile-affiliation { gap: 1px; }
+  .pf-profile-affiliation .pf-department { font-size: 11px; }
+  .pf-profile-affiliations { gap: 13px; }
+  .pf-profile-photo { aspect-ratio: .71; border-radius: 9px; }
+  .pf-profile-photo>img { width: 208%; left: -104%; }
+  .pf-profile-icons { gap: 10px; }
+  .pf-profile-icons>a { width: 40px; height: 40px; }
+  .pf-profile-icons svg { width: 19px; height: 19px; }
+  .pf-profile-icons a::after { display: none; }
+  .pf-model { width: min(100%,420px); margin: 22px auto 0; aspect-ratio: 1.2; }
+  .pf-amber-scene::before { width: 79%; }
+  .pf-amber-scene::after { width: 82%; }
+  .pf-amber-controls { bottom: -23px; }
+  .pf-amber-controls button { width: 44px; height: 44px; }
 }
-@media(max-width:360px) {
-  .pf-hero-amber h1 { font-size: 44px; }
-  .pf-hero-amber h1,.pf-profile-overview,.pf-profile-contact,.pf-profile-tagline,.pf-hero-amber .pf-hero-intro,.pf-hero-amber .pf-hero-actions { width: calc(100% - 32px); }
-  .pf-profile-overview { grid-template-columns: 100px minmax(0,1fr); gap: 16px; }
-  .pf-profile-photo { width: 100px; height: 132px; }
-  .pf-profile-institution { font-size: 14px; }
-  .pf-profile-tagline { font-size: 23px; }
-  .pf-amber-controls-inner { gap: 6px; }
-  .pf-amber-drag-hint { font-size: 9px; }
+@media(max-width:370px) {
+  .pf-hero { padding-top: 28px; }
+  .pf-hero h1 { font-size: 13.6vw; }
+  .pf-profile-overview { gap: 13px; grid-template-columns: 31% minmax(0,1fr); }
+  .pf-profile-affiliation .pf-institution { font-size: 14px; }
+  .pf-profile-affiliation .pf-icon { display: none; }
+  .pf-profile-affiliations { gap: 10px; }
+  .pf-profile-icons { gap: 6px; }
+  .pf-profile-icons>a { width: 36px; height: 36px; }
 }
-@media(prefers-reduced-motion:reduce) { .pf-profile-overview,.pf-profile-contact { animation: none !important; } }
 @media print {
-  .pf-amber-hero { height: auto; min-height: 0; }
-  .pf-amber-scene,.pf-amber-controls { display: none !important; }
-  .pf-hero-amber .pf-hero-copy { width: 100%; }
+  .pf-model { display: none; }
+  .pf-hero { display: block; }
 }
-.pf-amber-hero:not(.pf-amber-ready) #pf-amber-help { display: none; }

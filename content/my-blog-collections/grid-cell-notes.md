@@ -2,6 +2,8 @@
 title: "Grid Cell Notes"
 date: 2026-05-12
 type: landing
+layout: collection
+collection_folder: grid-cell-notes
 summary: "An ongoing notebook on grid cell geometry, coding theory, and interactive intuition."
 
 design:

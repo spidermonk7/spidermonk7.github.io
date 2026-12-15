@@ -1,0 +1,3 @@
+{{- $project := site.GetPage (.Get "page") -}}
+{{- $img := $project.Resources.GetMatch (.Get "file") -}}
+{{- partial "portfolio/image-viewer.html" (dict "image" $img "title" (.Get "title")) -}}

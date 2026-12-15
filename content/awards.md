@@ -2,6 +2,8 @@
 title: Awards
 date: 2026-03-18
 type: landing
+layout: collection
+collection_folder: award
 aliases:
   - /award/
 

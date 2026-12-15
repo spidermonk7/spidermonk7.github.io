@@ -1,7 +1,8 @@
 ---
+cover: taddl-v
 card_title: "TADDL-V"
 card_summary: "Decomposing visual abilities and quantifying task difficulty for AGI evaluation."
-title: "Task Ability Decomposition and Difficulty Quantification of Visual Tasks for AGI Evaluation"
+title: "Ability decomposition and difficulty quantification of visual tasks: Towards systematic evaluations of artificial general intelligence"
 authors:
 - admin
 - Xinyi He
@@ -26,10 +27,10 @@ publishDate: "2025-10-27T00:00:00Z"
 publication_types: ["article-journal"]
 
 # Publication name and optional abbreviated publication name.
-publication: "*Science China Technological Sciences* (JCR Q1, in press)"
+publication: "*Science China Technological Sciences* 68, 2120407 (2025)"
 publication_short: "Sci China Tech Sci · 2025"
 
-abstract: With the rapid development of multi-modal foundation models and the pursuit of artificial general intelligence (AGD),there is a growing need for corresponding evaluation systems. Systematic AGI evaluation requires tasks that encompass a widerange of ability dimensions and difficulty levels. However, although many benchmarks exist, the field still lacks a quantificationsystem to assess ability decompositions or dificulty levels. Here, we took the visual domain as a starting point and proposed anexplainable system for task ability decomposition and dificulty level quantification of vision (TADDL-V). Using large languagemodels, TADDL-V decomposed the visual abilities required for a given task and leveraged statistical data to map between abilitysets and task difficulty levels. The estimated ability masses align with human intuition, and TADDL-V's task difficulty estimatesare empirically validated against aggregated human comparisons of task difficulty. Furthermore, we proposed an AGI visualevaluation task set, AGI-V70, comprising 70 composite visual tasks that incorporate visual abilities across a broad spectrum oftask difficulties. Together, TADDL-V serves as a prototype for ability decomposition and task difficulty level quantification, whichare essential for future AGI evaluations.
+abstract: With the rapid development of multi-modal foundation models and the pursuit of artificial general intelligence (AGI), there is a growing need for corresponding evaluation systems. Systematic AGI evaluation requires tasks that encompass a wide range of ability dimensions and difficulty levels. However, although many benchmarks exist, the field still lacks a quantification system to assess ability decompositions or difficulty levels. Here, we took the visual domain as a starting point and proposed an explainable system for task ability decomposition and difficulty level quantification of vision (TADDL-V). Using large language models, TADDL-V decomposed the visual abilities required for a given task and leveraged statistical data to map between ability sets and task difficulty levels. The estimated ability masses align with human intuition, and TADDL-V's task difficulty estimates are empirically validated against aggregated human comparisons of task difficulty. Furthermore, we proposed an AGI visual evaluation task set, AGI-V70, comprising 70 composite visual tasks that incorporate visual abilities across a broad spectrum of task difficulties. Together, TADDL-V serves as a prototype for ability decomposition and task difficulty level quantification, which are essential for future AGI evaluations.
 
 # Summary. An optional shortened abstract.
 summary: "First systematic exploration of task-ability space structure and its link to task difficulty. Proposed TADDL-V framework for quantifying visual task difficulty and released AGI-V70 benchmark for AGI evaluation."
@@ -42,7 +43,7 @@ featured: true
 # - name: ""
 #   url: ""
 url_pdf: ''
-url_code: 'https://github.com/spidermonk7/TADDL-V'
+url_code: 'https://github.com/spidermonk7/TAL-V'
 # url_dataset: 'https://github.com/spidermonk7/AGI-V70'
 url_poster: ''
 url_project: ''
@@ -88,7 +89,3 @@ This work represents a significant advance in AGI evaluation methodology by prov
 Using the visual domain as a starting point, this research addresses a critical gap in AGI evaluation by introducing a methodology to quantify the difficulty levels of composite tasks. This quantification is crucial for conducting a more comprehensive and fine-grained assessment of AGI systems. 
 
 To promote open science and collaborative advancement, the TADDL-V framework and the AGI-V70 benchmark are made freely available to the research community.
-
-## Visual teaser
-
-![TADDL-V Framework](Figure2.png)

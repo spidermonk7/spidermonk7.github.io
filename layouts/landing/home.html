@@ -1,56 +1,54 @@
-<!doctype html><html lang="en" class="dark" data-pf-theme="dark"><head>{{ partial "portfolio/head.html" . }}</head><body class="pf-site" id="top">
+<!doctype html>
+<html lang="en" class="dark" data-pf-theme="dark">
+<head>{{ partial "portfolio/head.html" . }}</head>
+<body class="pf-site pf-home" id="top">
 {{ partial "portfolio/nav.html" . }}
 <main id="main">
-  <section class="pf-hero-shell pf-amber-hero" aria-labelledby="pf-hero-heading">
-    {{ partial "portfolio/amber.html" . }}
-    <div class="pf-hero pf-hero-amber pf-wrap">
+  <section class="pf-amber-hero" aria-labelledby="pf-hero-heading">
+    <div class="pf-hero pf-wrap">
       <div class="pf-hero-copy">
-        <h1 id="pf-hero-heading">Shaoyang Cui</h1>
+        <p class="pf-kicker">NeuroAI <span aria-hidden="true">/</span> Cognitive Science</p>
+        <h1 id="pf-hero-heading">Shaoyang <em>Cui</em></h1>
+        <p class="pf-profile-tagline">Intelligence, from <em>neurons</em> to <em>agents.</em></p>
         <div class="pf-profile-overview">
-          <div class="pf-profile-photo"><img src="/portfolio/portrait.jpg" width="846" height="846" alt="Shaoyang Cui at Peking University" fetchpriority="high"></div>
+          {{ partial "portfolio/portrait.html" . }}
           <div class="pf-profile-affiliations">
-            <div class="pf-profile-affiliation"><a class="pf-profile-institution" href="https://www.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a><span class="pf-profile-role">Research Assistant</span><span class="pf-profile-department">School of Psychological and Cognitive Sciences</span></div>
-            <div class="pf-profile-affiliation"><span class="pf-profile-institution" title="HEC Future Laboratory Technology (Beijing) Co., Ltd.">HEC Future Laboratory</span><span class="pf-profile-role">Senior Software Algorithm Engineer</span></div>
+            <div class="pf-profile-affiliation"><a class="pf-institution" href="https://www.pku.edu.cn/" target="_blank" rel="noopener">Peking University {{ partial "portfolio/icon.html" "external" }}</a><span>Research Assistant</span><span class="pf-department">School of Psychological and Cognitive Sciences</span></div>
+            <div class="pf-profile-affiliation"><span class="pf-institution" title="HEC Future Laboratory Technology (Beijing) Co., Ltd.">HEC Future Laboratory</span><span>Senior Software Algorithm Engineer</span></div>
+            {{ partial "portfolio/contact.html" . }}
           </div>
         </div>
-        <nav class="pf-profile-contact pf-profile-icons" aria-label="Contact and academic profiles">
-          <a href="mailto:sy-cui@pku.edu.cn" aria-label="Email: sy-cui@pku.edu.cn" title="Email · sy-cui@pku.edu.cn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
-          <a href="https://scholar.google.com/citations?user=Qh_XlJUAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar (opens in new tab)" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 0 10l4.6 3.1a7.8 7.8 0 0 1 14.8 0L24 10 12 2Z"/><circle cx="12" cy="16.2" r="6.4"/></svg></a>
-          <a href="https://github.com/spidermonk7/" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
-          <a href="/uploads/CV_English.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in new tab)" title="Curriculum vitae · PDF"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2.5H5.5v19h13V7L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 2.5V7h4.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><text x="12" y="16.5" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">CV</text></svg></a>
-        </nav>
-        <p class="pf-profile-tagline">Intelligence, from <em>neurons</em> to <em>agents.</em></p>
-        <p class="pf-hero-intro">I explore how intelligence emerges, fails, and generalizes across biological and artificial systems.</p>
-        <div class="pf-hero-actions"><a class="pf-button" href="#selected-research">Selected work <span aria-hidden="true">↓</span></a><a class="pf-text-link" href="/experience/">About me ↗</a></div>
       </div>
-    </div>
-    {{ partial "portfolio/neuro-sketches.html" . }}
-    <div class="pf-amber-controls pf-wrap">
-      <div class="pf-amber-controls-inner">
-        <span class="pf-amber-drag-hint" aria-hidden="true">Drag to rotate</span>
-        <button class="pf-amber-pause" type="button" aria-label="Pause automatic rotation" aria-pressed="false"><span class="pf-amber-pause-symbol" aria-hidden="true">Ⅱ</span><span class="pf-amber-pause-label">Pause</span></button>
-        <button class="pf-amber-reset" type="button" aria-label="Reset hologram orientation"><span aria-hidden="true">↺</span> Reset</button>
-      </div>
+      {{ partial "portfolio/amber.html" . }}
     </div>
   </section>
-  <section class="pf-section pf-wrap" id="selected-research">
-    <div class="pf-section-head"><h2>Publications</h2><a class="pf-text-link" href="/papers/">All publications ↗</a></div>
-    {{ partial "portfolio/papers.html" . }}
-  </section>
-  <section class="pf-focus" aria-label="Research interests"><div class="pf-wrap pf-focus-grid">
-    <article><h3>Cognitive structure</h3><p>Theory of mind, consciousness, and internal representations.</p></article>
-    <article><h3>Neural computation</h3><p>Computational principles from biological circuits and neuronal dynamics.</p></article>
-    <article><h3>Agentic systems</h3><p>Reasoning, reliability, and evaluation of agents in action.</p></article>
-  </div></section>
-  <section class="pf-section pf-wrap">
-    <div class="pf-section-head"><h2>Projects</h2><a class="pf-text-link" href="/ongoing-projects/">All projects ↗</a></div>
-    {{ partial "portfolio/projects.html" . }}
-  </section>
-  <section class="pf-notes-section"><div class="pf-wrap pf-notes-grid"><div><h2>Notebook</h2><a class="pf-text-link" href="/my-blogs/">Browse notes ↗</a></div>{{ partial "portfolio/notebook.html" . }}</div></section>
-  <section class="pf-section pf-wrap">
-    <div class="pf-section-head"><h2>Talks</h2><a class="pf-text-link" href="/talks/">All talks ↗</a></div>
-    {{ partial "portfolio/talks.html" . }}
-  </section>
+  <div class="pf-wrap pf-index">
+    <section class="pf-section" id="publications" aria-labelledby="pub-heading">
+      <span id="selected-research" aria-hidden="true"></span>
+      <div class="pf-section-head">
+        <h2 id="pub-heading">Publications</h2>
+        <a class="pf-text-link" href="/papers/">Full citations {{ partial "portfolio/icon.html" "arrow" }}</a>
+      </div>
+      {{ partial "portfolio/papers.html" . }}
+    </section>
+    <section class="pf-section" id="projects" aria-labelledby="projects-heading">
+      <div class="pf-section-head">
+        <h2 id="projects-heading">Projects</h2>
+        <a class="pf-text-link" href="/ongoing-projects/">Project gallery {{ partial "portfolio/icon.html" "arrow" }}</a>
+      </div>
+      {{ partial "portfolio/projects.html" . }}
+    </section>
+    <div class="pf-columns">
+      <section class="pf-section" id="notebook" aria-labelledby="notebook-heading">
+        <div class="pf-section-head"><h2 id="notebook-heading">Notebook</h2></div>
+        {{ partial "portfolio/notebook.html" . }}
+      </section>
+      <section class="pf-section" id="talks" aria-labelledby="talks-heading">
+        <div class="pf-section-head"><h2 id="talks-heading">Talks</h2></div>
+        {{ partial "portfolio/talks.html" . }}
+      </section>
+    </div>
+  </div>
 </main>
 {{ partial "portfolio/footer.html" . }}
 </body></html>

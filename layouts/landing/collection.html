@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="dark" data-pf-theme="dark">
+<head>{{ partial "portfolio/head.html" . }}</head>
+<body class="pf-site" id="top">
+{{ partial "portfolio/nav.html" . }}
+<main id="main" class="pf-wrap pf-page-main pf-collection">
+  {{ $folder := .Params.collection_folder }}
+  {{ $entries := where site.RegularPages "Section" $folder }}
+  <header class="pf-page-intro">
+    <a class="pf-text-link" href="{{ if eq $folder "award" }}/{{ else }}/#notebook{{ end }}">{{ partial "portfolio/icon.html" "back" }} {{ if eq $folder "award" }}Home{{ else }}Notebook{{ end }}</a>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+  </header>
+  {{ if and $entries (ne $folder "award") }}
+    {{ with (index .Params.sections 0).content.text }}<details class="pf-prose"><summary>About this notebook</summary>{{ . | markdownify }}</details>{{ end }}
+  {{ end }}
+  {{ if $entries }}
+    {{ range $entries }}
+      <a class="pf-entry" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time><h2>{{ .Title }}</h2>{{ partial "portfolio/icon.html" "arrow" }}</a>
+    {{ end }}
+  {{ else }}
+    <p>No entries yet. <a class="pf-text-link" href="/my-blogs/">Browse notebooks {{ partial "portfolio/icon.html" "arrow" }}</a></p>
+  {{ end }}
+</main>
+{{ partial "portfolio/footer.html" . }}
+</body></html>

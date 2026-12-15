@@ -1,17 +1,17 @@
 <a class="pf-skip" href="#main">Skip to content</a>
 <header class="pf-header page-header">
   <nav class="pf-nav pf-wrap" aria-label="Main navigation">
-    <a class="pf-brand" href="/" aria-label="Shaoyang Cui home"><span class="pf-monogram" aria-hidden="true">sc.</span><span>Shaoyang Cui</span></a>
+    <a class="pf-brand" href="{{ if .IsHome }}#top{{ else }}/{{ end }}" aria-label="Shaoyang Cui home"><img width="36" height="36" src="/portfolio/mark.svg" alt="">Shaoyang Cui</a>
+    <button class="pf-menu-toggle" type="button" aria-expanded="false" aria-controls="pf-menu" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 8h20M2 16h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
     <div class="pf-menu" id="pf-menu">
-      {{ $current := .RelPermalink }}
-      {{ range slice (dict "name" "Home" "url" "/") (dict "name" "Research" "url" "/papers/") (dict "name" "Projects" "url" "/ongoing-projects/") (dict "name" "Notebook" "url" "/my-blogs/") (dict "name" "About" "url" "/experience/") }}
-      <a href="{{ .url }}" {{ if eq $current .url }}aria-current="page"{{ end }}>{{ .name }}</a>
+      {{ $active := .Params.portfolio_kind | default .Section }}
+      {{ range slice (dict "name" "Home" "id" "top" "sections" (slice "")) (dict "name" "Publications" "id" "publications" "sections" (slice "research" "publication")) (dict "name" "Projects" "id" "projects" "sections" (slice "projects" "ongoing-projects" "project")) (dict "name" "Notebook" "id" "notebook" "sections" (slice "notebook" "post" "grid-cell-notes" "my-blog-collections" "my-failures")) (dict "name" "Talks" "id" "talks" "sections" (slice "talks" "event")) }}
+        <a href="{{ if not $.IsHome }}/{{ end }}#{{ .id }}" data-section="{{ .id }}" {{ if or (and $.IsHome (eq .id "top")) (and (not $.IsHome) (ne .id "top") (in .sections $active)) }}aria-current="location"{{ end }}>{{ .name }}</a>
       {{ end }}
-      <a class="pf-nav-cv" href="/uploads/CV_English.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span><span class="pf-sr"> (PDF, opens in new tab)</span></a>
-    </div>
-    <div class="pf-nav-tools">
-      <button class="pf-menu-toggle" type="button" aria-expanded="false" aria-controls="pf-menu">Menu <span aria-hidden="true">☰</span></button>
+      <a href="/experience/" {{ if eq $active "about" }}aria-current="page"{{ end }}>About</a>
+      <a class="pf-nav-cv" href="/uploads/CV_English.pdf" target="_blank" rel="noopener">CV {{ partial "portfolio/icon.html" "external" }}<span class="pf-sr"> (PDF in new tab)</span></a>
     </div>
   </nav>
-  <div class="pf-reading-track" aria-hidden="true"><span></span></div>
 </header>

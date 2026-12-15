@@ -1,5 +1,5 @@
 ---
-title: My Blogs
+title: Notebook
 date: 2026-03-18
 type: landing
 layout: portfolio
@@ -13,7 +13,7 @@ design:
 sections:
   - block: collection
     content:
-      title: "My Blogs"
+      title: "Notebook"
       filters:
         folders:
           - my-blog-collections

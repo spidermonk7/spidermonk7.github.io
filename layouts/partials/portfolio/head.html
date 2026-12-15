@@ -1,9 +1,16 @@
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}Shaoyang Cui — Cognitive Science & AI{{ else }}{{ .Title }} — Shaoyang Cui{{ end }}</title>
-<meta name="description" content="Shaoyang Cui — exploring intelligence across cognitive science, computational neuroscience, and artificial intelligence. Research, projects, and field notes.">
-<link rel="canonical" href="{{ .Permalink }}"><meta property="og:title" content="{{ if .IsHome }}Shaoyang Cui — Cognitive Science & AI{{ else }}{{ .Title }}{{ end }}"><meta property="og:type" content="website"><meta property="og:image" content="{{ "portfolio/portrait.jpg" | absURL }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+{{ $title := cond .IsHome "Shaoyang Cui — NeuroAI & Cognitive Science" (printf "%s — Shaoyang Cui" .Title) }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ .Params.summary | default "Shaoyang Cui, research assistant at Peking University. Research in cognitive science, computational neuroscience, and artificial intelligence." }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ "portfolio/portrait.jpg" | absURL }}">
+<link rel="icon" href="/portfolio/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/portfolio/fonts/newsreader-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/portfolio/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{ if .IsHome }}<link rel="preload" href="/portfolio/fonts/newsreader-italic-400.woff2" as="font" type="font/woff2" crossorigin>{{ end }}
 {{ partial "portfolio/appearance-head.html" . }}
-<link rel="stylesheet" href="/portfolio/fonts/fonts.css">
-<link rel="stylesheet" href="{{ "portfolio/design.css" | relURL }}?v=8"><script src="{{ "portfolio/site.js" | relURL }}?v=8" defer></script>
-
-{{ if .IsHome }}<link rel="stylesheet" href="/portfolio/amber.css?v=3"><link rel="stylesheet" href="/portfolio/neuro-sketches.css?v=1"><script src="/portfolio/amber-engine.js?v=1" defer></script><script src="/portfolio/amber.js?v=1" defer></script>{{ end }}
+{{ partial "portfolio/assets.html" . }}

@@ -1,0 +1,9 @@
+{{- $title := .title -}}
+{{- with .image -}}
+  {{ $thumb := .Resize "620x webp q80" }}
+  {{ $preview := .Resize "1280x webp q85" }}
+  <a class="pf-figure-button" href="{{ .RelPermalink }}" data-figure-src="{{ .RelPermalink }}" data-preview="{{ $preview.RelPermalink }}" data-figure-caption="{{ $title }}" aria-label="Enlarge {{ $title }} figure">
+    <img src="{{ $thumb.RelPermalink }}" srcset="{{ $thumb.RelPermalink }} 620w, {{ $preview.RelPermalink }} 1280w" sizes="(max-width: 680px) 92vw, (max-width: 1200px) 42vw, 520px" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" decoding="async" alt="{{ $title }} research overview">
+    <span class="pf-expand" aria-hidden="true">{{ partial "portfolio/icon.html" "figure" }}</span>
+  </a>
+{{- end -}}

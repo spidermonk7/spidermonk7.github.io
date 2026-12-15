@@ -1,0 +1,2 @@
+{{- $photo := (resources.Get "profile/portrait.jpg").Resize "580x webp q87" -}}
+<div class="pf-profile-photo"><img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Shaoyang Cui at Peking University" fetchpriority="high"></div>

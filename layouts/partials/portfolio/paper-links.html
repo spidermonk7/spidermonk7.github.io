@@ -1,0 +1,13 @@
+{{- $paper := .paper -}}
+{{- with $paper -}}
+<div class="pf-paper-links">
+  {{ with .Params.url_pdf }}
+    <a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ $paper.RelPermalink }}{{ . }}{{ end }}" target="_blank" rel="noopener">{{ partial "portfolio/icon.html" "paper" }} Paper</a>
+  {{ else }}
+    {{ with .Params.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ partial "portfolio/icon.html" "paper" }} Paper</a>{{ end }}
+  {{ end }}
+  {{ with .Params.url_project }}<a href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener"{{ end }}>{{ partial "portfolio/icon.html" "project" }} Project</a>{{ end }}
+  {{ with .Params.url_code }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "portfolio/icon.html" "code" }} Code</a>{{ end }}
+  {{ if not $.compact }}{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download>{{ partial "portfolio/icon.html" "down" }} BibTeX</a>{{ end }}{{ end }}
+</div>
+{{- end -}}

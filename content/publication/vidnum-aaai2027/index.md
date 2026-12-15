@@ -1,5 +1,6 @@
 ---
 title: "VidNum: Diagnosing VLM Failure Modes in Video-Grounded Numerical Reasoning"
+cover: vidnum
 card_title: VidNum
 card_summary: "A diagnostic benchmark for video-grounded numerical reasoning in vision-language models."
 authors:
@@ -29,4 +30,4 @@ Accepted to the **AAAI 2027 Main Track**. Lingbei Meng is the corresponding auth
 
 VidNum evaluates how vision-language models identify, track, and combine quantitative evidence across video frames. Its 1,167 manually curated and independently verified questions cover direct enumeration, counting under constraints, and compositional reasoning. Question-level annotations help pinpoint where models struggle.
 
-[Preprint on arXiv](https://arxiv.org/abs/2604.03701v5) · [Benchmark project website](https://vidnumteam.github.io/)
+[Preprint on arXiv](https://arxiv.org/abs/2604.03701v5)

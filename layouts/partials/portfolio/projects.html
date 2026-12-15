@@ -1,22 +1,17 @@
+{{ $home := .IsHome }}
 <div class="pf-projects">
 {{ range where site.RegularPages "Section" "ongoing-projects" }}
-  {{ $project := . }}
+  {{ $title := .Params.card_title | default .Title }}
   <article class="pf-project">
-    <div class="pf-project-body">
-      <h3><a href="{{ .Params.external_link | default .RelPermalink }}" {{ if .Params.external_link }}target="_blank" rel="noopener"{{ end }}>{{ .Params.card_title | default .Title }}</a></h3>
-      <p>{{ .Params.card_summary | default .Params.summary }}</p>
-      {{ with .Params.card_status }}<p class="pf-project-status">{{ . }}</p>{{ end }}
-      <a class="pf-text-link" href="{{ .Params.external_link | default .RelPermalink }}" {{ if .Params.external_link }}target="_blank" rel="noopener"{{ end }}>Project website ↗</a>
-    </div>
-    {{ with .Resources.GetMatch "featured.png" }}
-      {{ $image := .Process "webp" }}
-      {{ if gt .Width 1600 }}{{ $image = .Resize "1600x webp" }}{{ end }}
-      <figure class="pf-project-figure">
-        <button class="pf-figure-button" type="button" data-figure-src="{{ .RelPermalink }}" data-figure-caption="{{ $project.Params.card_title | default $project.Title }} — research overview" aria-label="Enlarge {{ $project.Params.card_title | default $project.Title }} figure">
-          <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" alt="{{ $project.Params.card_title | default $project.Title }} research overview">
-          <span class="pf-expand-label" aria-hidden="true">View figure ⤢</span>
-        </button>
-      </figure>
+    <h3><a href="{{ .Params.external_link | default .RelPermalink }}" {{ if .Params.external_link }}target="_blank" rel="noopener"{{ end }}>{{ $title }} {{ partial "portfolio/icon.html" "external" }}</a></h3>
+    <p>{{ .Params.card_summary | default .Params.summary }}</p>
+    {{ if $home }}
+      {{ with .Resources.GetMatch "featured.png" }}
+        {{ $preview := .Resize "1280x webp q85" }}
+        <a class="pf-view-figure" href="{{ .RelPermalink }}" data-figure-src="{{ .RelPermalink }}" data-preview="{{ $preview.RelPermalink }}" data-figure-caption="{{ $title }}" aria-label="View {{ $title }} figure">{{ partial "portfolio/icon.html" "figure" }} <span>View figure</span></a>
+      {{ end }}
+    {{ else }}
+      {{ partial "portfolio/figure.html" . }}
     {{ end }}
   </article>
 {{ end }}

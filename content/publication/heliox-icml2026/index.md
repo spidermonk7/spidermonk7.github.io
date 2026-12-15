@@ -1,4 +1,5 @@
 ---
+cover: heliox
 card_title: "HelioX"
 card_summary: "GPU-native simulation and training for biophysically detailed neural networks."
 title: "HelioX: A GPU-Native Framework for Simulation and Training of Biophysically Detailed Networks"
@@ -49,10 +50,6 @@ Accepted at **ICML 2026**.
 
 HelioX introduces a GPU-native path to train and simulate biophysically detailed neural networks at practical scale. Instead of forcing biological models into dense ANN-oriented execution paths, it aligns runtime design with dendritic structure and simulation dynamics.
 
-## Teaser
-
-![HelioX Teaser](/project/heliox/Figures/teasor.jpg)
-
 ## Key Contributions
 
 - **GPU-to-Biophysics Design**: Custom-fused CUDA kernels for dendritic hierarchical scheduling and gradient propagation
@@ -62,11 +59,11 @@ HelioX introduces a GPU-native path to train and simulate biophysically detailed
 
 ## Numerical Fidelity and Throughput
 
-![HelioX Figure 2 Results](/project/heliox/Figures/Figure2.jpg)
+{{< study-figure page="/project/heliox" file="Figures/Figure2.jpg" title="HelioX numerical fidelity and throughput" >}}
 
 ## Organism-Scale Training
 
-![HelioX Worm Training Results](/project/heliox/Figures/worm.jpg)
+{{< study-figure page="/project/heliox" file="Figures/worm.jpg" title="HelioX organism-scale training" >}}
 
 ## Why It Matters
 

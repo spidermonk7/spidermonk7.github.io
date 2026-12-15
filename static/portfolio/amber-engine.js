@@ -6,7 +6,7 @@
   const unit = v => { const n = Math.hypot(...v) || 1; return v.map(x => x / n); };
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-  function create(canvas) {
+  function create(canvas, onReady) {
     const noop = () => {};
     const empty = { resize: noop, setActive: noop, setPaused: noop, rotate: noop, zoom: noop, reset: noop, destroy: noop };
     let ctx;
@@ -15,6 +15,8 @@
 
     let active = false, paused = false, destroyed = false, raf = 0, last = 0;
     let width = 1, height = 1, dpr = 1;
+    let dirty = true, needsResize = true, ready = false;
+    const compact = matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4;
     let yaw = -.24, pitch = .16, aimYaw = yaw, aimPitch = pitch;
     let magnification = 1, aimMagnification = 1, idle = 0;
     let seed = 981731;
@@ -146,9 +148,15 @@
     const projected = new Float32Array(points.length);
     const glowCanvas = document.createElement('canvas');
     const glowContext = glowCanvas.getContext('2d', { alpha: true });
+    // Bin each primitive once per frame. A linked list per paint avoids creating
+    // paths or arrays for every segment, and keeps the original drawing order.
+    const lineHead = new Int32Array(15), lineNext = new Int32Array(lines.length / 3);
+    const dotHead = new Int32Array(5), dotNext = new Int32Array(particles.length / 3);
+    const depthOf = z => clamp(Math.floor((z + 1.15) / 2.3 * 5), 0, 4);
     const color = (r, g, b, a) => `rgba(${r},${g},${b},${a})`;
-    const strokes = [];
+    const strokes = [], fills = [];
     for (let depth = 0; depth < 5; depth++) {
+      fills[depth] = color(255, 169 + depth * 18, 41 + depth * 33, .15 + depth * .13);
       strokes[depth] = [
         color(225, 121 + depth * 9, 22, .09 + depth * .061),
         color(255, 160 + depth * 10, 39 + depth * 9, .15 + depth * .085),
@@ -166,9 +174,8 @@
       if (destroyed || width < 2 || height < 2) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      const mobile = width <= 900;
-      const cx = width * (mobile ? .50 : .72), cy = height * (mobile ? .50 : .48);
-      const radius = Math.min(width * (mobile ? .46 : .25), height * (mobile ? .42 : .43)) * magnification;
+      const cx = width * .5, cy = height * .5;
+      const radius = Math.min(width, height) * .41 * magnification;
       const actualYaw = yaw + idle;
       const sy = Math.sin(actualYaw), cosy = Math.cos(actualYaw);
       const sx = Math.sin(pitch), cosx = Math.cos(pitch);
@@ -189,32 +196,50 @@
       radial(cx, cy, radius * .87, [[0, 'rgba(255,136,16,.14)'], [.25, 'rgba(205,90,6,.055)'], [1, 'rgba(130,49,0,0)']]);
       radial(cx, cy, radius * .25, [[0, 'rgba(255,224,137,.48)'], [.15, 'rgba(255,173,46,.25)'], [.55, 'rgba(245,125,16,.075)'], [1, 'rgba(236,97,0,0)']]);
 
-      for (let depth = 0; depth < 5; depth++) {
-        for (let style = 0; style < 3; style++) {
-          ctx.beginPath();
-          for (let i = 0; i < lines.length; i += 3) {
-            if (lines[i + 2] !== style) continue;
-            const a = lines[i] * 3, b = lines[i + 1] * 3;
-            const z = (projected[a + 2] + projected[b + 2]) * .5;
-            if (clamp(Math.floor((z + 1.15) / 2.3 * 5), 0, 4) !== depth) continue;
-            ctx.moveTo(projected[a], projected[a + 1]);
-            ctx.lineTo(projected[b], projected[b + 1]);
-          }
-          ctx.strokeStyle = strokes[depth][style];
-          ctx.lineWidth = style === 2 ? .92 : style === 1 ? .70 : .48;
-          ctx.stroke();
-        }
+      lineHead.fill(-1);
+      for (let i = lines.length - 3; i >= 0; i -= 3) {
+        const z = (projected[lines[i] * 3 + 2] + projected[lines[i + 1] * 3 + 2]) * .5;
+        const bin = depthOf(z) * 3 + lines[i + 2];
+        lineNext[i / 3] = lineHead[bin];
+        lineHead[bin] = i;
       }
-      for (let depth = 0; depth < 5; depth++) {
+      ctx.lineJoin = 'bevel';
+      for (let bin = 0; bin < lineHead.length; bin++) {
+        const style = bin % 3;
+        let previous = -1;
         ctx.beginPath();
-        for (let i = 0; i < particles.length; i += 3) {
-          const index = particles[i] * 3;
-          if (clamp(Math.floor((projected[index + 2] + 1.15) / 2.3 * 5), 0, 4) !== depth) continue;
-          const r = particles[i + 1] * (.58 + depth * .10);
-          ctx.moveTo(projected[index] + r, projected[index + 1]);
-          ctx.arc(projected[index], projected[index + 1], r, 0, TAU);
+        for (let i = lineHead[bin]; i !== -1; i = lineNext[i / 3]) {
+          const a = lines[i] * 3, b = lines[i + 1] * 3;
+          if (a !== previous) ctx.moveTo(projected[a], projected[a + 1]);
+          ctx.lineTo(projected[b], projected[b + 1]);
+          previous = b;
         }
-        ctx.fillStyle = color(255, 169 + depth * 18, 41 + depth * 33, .15 + depth * .13);
+        ctx.strokeStyle = strokes[Math.floor(bin / 3)][style];
+        ctx.lineWidth = style === 2 ? .92 : style === 1 ? .70 : .48;
+        ctx.stroke();
+      }
+      dotHead.fill(-1);
+      for (let i = particles.length - 3; i >= 0; i -= 3) {
+        const depth = depthOf(projected[particles[i] * 3 + 2]);
+        dotNext[i / 3] = dotHead[depth];
+        dotHead[depth] = i;
+      }
+      for (let depth = 0; depth < dotHead.length; depth++) {
+        ctx.beginPath();
+        for (let i = dotHead[depth]; i !== -1; i = dotNext[i / 3]) {
+          const index = particles[i] * 3;
+          const x = projected[index], y = projected[index + 1];
+          const r = particles[i + 1] * (.58 + depth * .10);
+          if (r < .62) {
+            // A square of equal area is indistinguishable at subpixel sizes.
+            const size = r * 1.77245;
+            ctx.rect(x - size * .5, y - size * .5, size, size);
+          } else {
+            ctx.moveTo(x + r, y);
+            ctx.arc(x, y, r, 0, TAU);
+          }
+        }
+        ctx.fillStyle = fills[depth];
         ctx.fill();
       }
       ctx.beginPath();
@@ -246,56 +271,74 @@
       ctx.globalCompositeOperation = 'source-over';
     }
 
+    // The scene owns one frame request. Paused inputs and resize notifications
+    // are coalesced, and leaving the viewport never triggers a final repaint.
+    function schedule() {
+      if (active && !destroyed && !raf && (!paused || dirty || needsResize)) {
+        raf = requestAnimationFrame(tick);
+      }
+    }
+    function updateSize() {
+      needsResize = false;
+      const bounds = canvas.getBoundingClientRect();
+      const nextDpr = clamp(window.devicePixelRatio || 1, 1, 1.5);
+      if (width === bounds.width && height === bounds.height && dpr === nextDpr) return;
+      width = bounds.width;
+      height = bounds.height;
+      dpr = nextDpr;
+      const w = Math.round(width * dpr), h = Math.round(height * dpr);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+      dirty = true;
+    }
     function tick(now) {
       raf = 0;
-      if (destroyed || !active || paused) return;
-      if (!last || now - last >= 1000 / 30 - .5) {
+      if (destroyed || !active) return;
+      if (needsResize) updateSize();
+      if (width < 2 || height < 2) return;
+      const moving = Math.abs(aimYaw - yaw) + Math.abs(aimPitch - pitch)
+        + Math.abs(aimMagnification - magnification) > .0005;
+      // At idle the outermost points travel only a few pixels per second.
+      // Spend the extra frames on interaction, especially on touch devices.
+      const fps = moving ? (compact ? 30 : 60) : (compact ? 15 : 20);
+      if (dirty || (!paused && now - last >= 1000 / fps - .5)) {
         const dt = last ? Math.min((now - last) / 1000, .10) : 0;
-        last = now;
-        idle += dt * .030;
-        const ease = 1 - Math.exp(-dt * 13);
+        if (!paused && !moving) idle += dt * .030;
+        const ease = paused || !moving ? 1 : 1 - Math.exp(-Math.max(dt, .008) * 22);
         yaw += (aimYaw - yaw) * ease;
         pitch += (aimPitch - pitch) * ease;
         magnification += (aimMagnification - magnification) * ease;
         draw();
+        last = now;
+        dirty = false;
+        if (!ready) {
+          ready = true;
+          onReady?.();
+        }
       }
-      raf = requestAnimationFrame(tick);
-    }
-    function sync() {
-      if (destroyed) return;
-      if (!active || paused) {
-        if (raf) cancelAnimationFrame(raf);
-        raf = 0; last = 0;
-        yaw = aimYaw; pitch = aimPitch; magnification = aimMagnification;
-        draw();
-      } else if (!raf) {
-        last = 0;
-        draw();
-        raf = requestAnimationFrame(tick);
-      }
+      schedule();
     }
     function manual() {
-      if (!active || paused) {
-        yaw = aimYaw; pitch = aimPitch; magnification = aimMagnification;
-        draw();
-      }
+      dirty = true;
+      schedule();
     }
-    function resize() {
-      if (destroyed) return;
-      const bounds = canvas.getBoundingClientRect();
-      width = Math.max(1, bounds.width || canvas.clientWidth || 1);
-      height = Math.max(1, bounds.height || canvas.clientHeight || 1);
-      dpr = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
-      const w = Math.round(width * dpr), h = Math.round(height * dpr);
-      if (canvas.width !== w) canvas.width = w;
-      if (canvas.height !== h) canvas.height = h;
-      draw();
-    }
-    resize();
     return {
-      resize,
-      setActive(value) { if (destroyed) return; active = Boolean(value); sync(); },
-      setPaused(value) { if (destroyed) return; paused = Boolean(value); sync(); },
+      resize() { needsResize = true; schedule(); },
+      setActive(value) {
+        if (destroyed || active === Boolean(value)) return;
+        active = Boolean(value);
+        if (!active) {
+          if (raf) cancelAnimationFrame(raf);
+          raf = last = 0;
+        } else {
+          schedule();
+        }
+      },
+      setPaused(value) {
+        paused = Boolean(value);
+        last = 0;
+        schedule();
+      },
       rotate(dx, dy) {
         if (destroyed) return;
         if (Number.isFinite(dx)) aimYaw += clamp(dx, -Math.PI, Math.PI);

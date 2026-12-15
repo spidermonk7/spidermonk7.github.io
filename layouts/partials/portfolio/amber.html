@@ -1,5 +1,16 @@
-<div class="pf-amber-scene">
-  <img class="pf-amber-fallback" src="/portfolio/amber-fallback.webp" width="700" height="700" alt="" aria-hidden="true">
-  <canvas class="pf-amber-canvas" aria-hidden="true" tabindex="-1" role="img" aria-label="Interactive amber holographic sphere" aria-describedby="pf-amber-help"></canvas>
-  <p id="pf-amber-help" class="pf-sr">Drag to rotate the three-dimensional hologram. Use the arrow keys to rotate and tilt, plus or minus to zoom, and Home to reset. Automatic rotation can be paused.</p>
+<div class="pf-model">
+  <div class="pf-amber-scene">
+    {{ $poster := (resources.Get "profile/amber-fallback.webp").Resize "360x webp q60" }}
+    <img class="pf-amber-fallback" src="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" alt="" fetchpriority="low" decoding="async">
+    <canvas class="pf-amber-canvas" aria-hidden="true" tabindex="-1" role="img" aria-label="Interactive amber holographic sphere" aria-describedby="pf-amber-help"></canvas>
+    <p id="pf-amber-help" class="pf-sr">Drag or use the arrow keys to rotate. Press plus or minus to zoom, Home to reset, or space to pause or resume.</p>
+  </div>
+  {{ partial "portfolio/neuro-sketches.html" . }}
+  <div class="pf-amber-controls">
+    <span class="pf-amber-drag-hint" aria-hidden="true">{{ partial "portfolio/icon.html" "drag" }} Drag to rotate</span>
+    <button class="pf-amber-pause" type="button" aria-label="Pause automatic rotation" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pf-pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="pf-play" d="M5 3v14l11-7z"/></svg>
+    </button>
+    <button class="pf-amber-reset" type="button" aria-label="Reset hologram orientation" title="Reset orientation">{{ partial "portfolio/icon.html" "reset" }}</button>
+  </div>
 </div>

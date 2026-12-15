@@ -1,9 +1,4 @@
 <script>
-(() => {
-  const root = document.documentElement;
-  root.dataset.pfTheme = 'dark';
-  root.style.colorScheme = 'dark';
-  root.classList.add('pf-js', 'dark');
-  try { localStorage.setItem('wc-color-theme', 'dark'); } catch (_) {}
-})();
+  document.documentElement.classList.add('pf-js','dark');
+  try { localStorage.setItem('wc-color-theme','dark'); } catch (_) {}
 </script>

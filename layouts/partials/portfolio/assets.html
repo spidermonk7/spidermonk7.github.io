@@ -1,0 +1,13 @@
+{{- $styles := slice (resources.Get "profile/fonts/fonts.css") (resources.Get "profile/design.css") -}}
+{{- if .IsHome -}}
+  {{- $styles = $styles | append (resources.Get "profile/amber.css") (resources.Get "profile/neuro-sketches.css") -}}
+{{- end -}}
+{{- $bundle := cond .IsHome "home" "pages" -}}
+{{- $css := $styles | resources.Concat (printf "ui/%s.css" $bundle) | minify | fingerprint "sha256" -}}
+{{- $js := resources.Get "profile/site.js" | minify | fingerprint "sha256" -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<script defer src="{{ $js.RelPermalink }}"></script>
+{{ if .IsHome }}
+  {{ $amber := slice (resources.Get "profile/amber-engine.js") (resources.Get "profile/amber.js") | resources.Concat "ui/sphere.js" | minify | fingerprint "sha256" }}
+  <script defer src="{{ $amber.RelPermalink }}"></script>
+{{ end }}

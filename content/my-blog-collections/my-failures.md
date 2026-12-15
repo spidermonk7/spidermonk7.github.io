@@ -2,6 +2,8 @@
 title: "My Failures"
 date: 2026-03-24
 type: landing
+layout: collection
+collection_folder: my-failures
 summary: "Notes on failed or immature research attempts."
 
 design:
