@@ -8,6 +8,9 @@
   {{ end }}
   {{ with .Params.url_project }}<a href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener"{{ end }}>{{ partial "portfolio/icon.html" "project" }} Project</a>{{ end }}
   {{ with .Params.url_code }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "portfolio/icon.html" "code" }} Code</a>{{ end }}
-  {{ if not $.compact }}{{ with .Resources.GetMatch "cite.bib" }}<a href="{{ .RelPermalink }}" download>{{ partial "portfolio/icon.html" "down" }} BibTeX</a>{{ end }}{{ end }}
+  {{ with .Resources.GetMatch "cite.bib" }}
+    <a class="pf-cite" href="{{ .RelPermalink }}" download data-paper="{{ $paper.Params.card_title | default $paper.Title }}" aria-label="Cite {{ $paper.Params.card_title | default $paper.Title }}">{{ partial "portfolio/icon.html" "quote" }} Cite</a>
+    <template class="pf-bibtex"><pre>{{ .Content }}</pre></template>
+  {{ end }}
 </div>
 {{- end -}}

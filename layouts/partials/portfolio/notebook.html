@@ -3,7 +3,7 @@
     {{ $entries := where site.RegularPages "Section" .Params.collection_folder }}
     {{ if $entries }}
     <a class="pf-notebook" href="{{ .RelPermalink }}">
-      <div><h3 {{ if findRE "[一-龥]" .Title }}lang="zh"{{ end }}>{{ .Title }}</h3><p>{{ .Params.summary }}</p></div>
+      <div><h3 {{ if findRE "[一-龥]" .Title }}lang="zh"{{ end }}>{{ .Title }}</h3><p>{{ if eq .Params.collection_folder "grid-cell-notes" }}Grid codes, spatial navigation and interactive demos{{ else }}Reading notes on neuroscience and AI{{ end }}</p></div>
       {{ partial "portfolio/icon.html" "arrow" }}
     </a>
     {{ end }}

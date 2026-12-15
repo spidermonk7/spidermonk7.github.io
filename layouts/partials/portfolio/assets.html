@@ -5,8 +5,51 @@
 {{- $bundle := cond .IsHome "home" "pages" -}}
 {{- $css := $styles | resources.Concat (printf "ui/%s.css" $bundle) | minify | fingerprint "sha256" -}}
 {{- $js := resources.Get "profile/site.js" | minify | fingerprint "sha256" -}}
+{{ if .IsHome }}
+<script>
+  // The parser finishes before deferred scripts. This small fallback works even
+  // if the sphere bundle is slow, blocked, or fails before drawing a frame.
+  document.addEventListener('readystatechange', () => {
+    const canvas = document.querySelector('.pf-amber-canvas');
+    const hero = canvas?.closest('.pf-amber-hero');
+    if (!hero || hero.classList.contains('pf-amber-ready')) return;
+    let visible = !('IntersectionObserver' in window), timer, observer;
+    function stop() {
+      clearTimeout(timer);
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', schedule);
+      window.removeEventListener('pf:specimen', schedule);
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!visible || document.hidden || hero.hasAttribute('data-specimen')) return;
+      timer = setTimeout(() => {
+        stop();
+        if (hero.classList.contains('pf-amber-ready')) return;
+        const preview = new Image();
+        preview.className = 'pf-amber-fallback';
+        preview.alt = '';
+        preview.decoding = 'async';
+        preview.src = canvas.dataset.poster;
+        canvas.before(preview);
+      }, 650);
+    }
+    hero.addEventListener('pf:amber-ready', stop, {once: true});
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('pf:specimen', schedule);
+    if (visible) schedule();
+    else {
+      observer = new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
+        schedule();
+      }, {rootMargin: '-64px 0px 0px'});
+      observer.observe(canvas);
+    }
+  }, {once: true});
+</script>
+{{ end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-<script defer src="{{ $js.RelPermalink }}"></script>
+<script defer src="{{ $js.RelPermalink }}" onerror="document.documentElement.classList.remove('pf-js')"></script>
 {{ if .IsHome }}
   {{ $amber := slice (resources.Get "profile/amber-engine.js") (resources.Get "profile/amber.js") | resources.Concat "ui/sphere.js" | minify | fingerprint "sha256" }}
   <script defer src="{{ $amber.RelPermalink }}"></script>

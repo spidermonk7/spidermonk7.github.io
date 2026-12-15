@@ -1,0 +1,4 @@
+{{- $events := where site.RegularPages "Section" "event" -}}
+{{- $url := "/talks/" -}}
+{{- if eq (len $events) 1 }}{{ $url = (index $events 0).RelPermalink }}{{ end -}}
+{{- return $url -}}

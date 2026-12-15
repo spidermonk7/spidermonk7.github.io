@@ -1,0 +1,21 @@
+{{ $entries := where site.RegularPages "Section" "in" (slice "grid-cell-notes" "post" "my-failures") }}
+<div class="pf-notes-index">
+  <div class="pf-filter" role="group" aria-label="Filter notebook" hidden>
+    {{ range slice (dict "key" "all" "label" "All") (dict "key" "notes" "label" "Grid cells") (dict "key" "demo" "label" "Demos") (dict "key" "reading" "label" "Reading") }}
+      <button type="button" data-filter="{{ .key }}" aria-pressed="{{ if eq .key "all" }}true{{ else }}false{{ end }}">{{ .label }}</button>
+    {{ end }}
+  </div>
+  <div class="pf-entry-list">
+  {{ range $entries }}
+    {{ $demo := hasPrefix .Title "Grid Cell Demo" }}
+    {{ $type := cond $demo "demo" (cond (eq .Section "grid-cell-notes") "notes" "reading") }}
+    <a class="pf-entry" data-kind="{{ $type }}" href="{{ .RelPermalink }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      {{ $title := replaceRE "^(Grid Cell (Notes|Demo) [0-9]+: |(Learning|Reading) Notes - )" "" .Title }}
+      <h2>{{ replace (replace $title "the Flash-Attention" "FlashAttention") "2 x 2" "2 × 2" }}</h2>
+      <span class="pf-entry-kind">{{ if $demo }}Interactive{{ else if eq $type "notes" }}Grid cells{{ else }}Reading{{ end }}</span>
+      {{ partial "portfolio/icon.html" "arrow" }}
+    </a>
+  {{ end }}
+  </div>
+</div>

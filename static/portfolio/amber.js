@@ -10,8 +10,8 @@
   try { storedPause = localStorage.getItem('pf-amber-paused') === 'true'; } catch (_) {}
   let paused = reduced.matches || storedPause;
   let visible = false, printing = false, hiddenPage = false, drag = null;
-  let model, pending = false, scrollTimer = 0;
-  const canRender = () => visible && !document.hidden && !hiddenPage && !printing && !scrollTimer;
+  let model, pending = false, unavailable = false, scrollTimer = 0;
+  const canRender = () => !unavailable && visible && !document.hidden && !hiddenPage && !printing && !scrollTimer && !hero.hasAttribute('data-specimen');
 
   function updatePause() {
     hero.dataset.amberPaused = String(paused);
@@ -21,17 +21,33 @@
     model?.setPaused(paused);
   }
 
-  function initialize() {
-    pending = false;
-    if (!canRender() || model) return;
-    model = window.PFAmber.create(canvas, () => {
-      // Keep the still image in place until the first real frame is ready.
+  function firstFrame() {
+    hero.dispatchEvent(new Event('pf:amber-ready'));
+    const preview = scene.querySelector('.pf-amber-fallback');
+    const reveal = () => {
+      preview?.remove();
       canvas.tabIndex = 0;
       canvas.removeAttribute('aria-hidden');
       hero.classList.add('pf-amber-ready');
-    });
-    model.setPaused(paused);
-    model.setActive(true);
+    };
+    if (!preview?.naturalWidth || reduced.matches || !canvas.animate) return reveal();
+    preview.animate({opacity: [1, 0]}, {duration: 170, fill: 'forwards'});
+    canvas.animate({opacity: [0, 1]}, 170).finished.then(reveal, reveal);
+  }
+
+  function initialize() {
+    pending = false;
+    if (!canRender() || model) return;
+    try {
+      model = window.PFAmber.create(canvas, firstFrame);
+      model.setPaused(paused);
+      model.setActive(true);
+    } catch (_) {
+      // The independent poster loader remains active if setup fails.
+      model = null;
+      unavailable = true;
+      hero.dataset.amberActive = 'false';
+    }
   }
 
   function activate() {
@@ -114,6 +130,7 @@
     if (!wasScrolling) activate();
   }, {passive: true});
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopDrag(); activate(); });
+  window.addEventListener('pf:specimen', activate);
   window.addEventListener('pagehide', () => { hiddenPage = true; stopDrag(); activate(); });
   window.addEventListener('pageshow', () => { hiddenPage = false; activate(); });
   window.addEventListener('beforeprint', () => { printing = true; activate(); });
@@ -125,7 +142,7 @@
       visible = entry.isIntersecting && entry.intersectionRatio >= .01;
       if (!visible) stopDrag();
       activate();
-    }, {threshold: .01}).observe(canvas);
+    }, {rootMargin: '-64px 0px 0px', threshold: .01}).observe(canvas);
   } else {
     visible = true;
     activate();

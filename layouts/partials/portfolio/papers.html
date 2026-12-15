@@ -3,7 +3,7 @@
 {{ range where site.RegularPages "Section" "publication" }}
   <article class="pf-paper">
     {{ if and $home .Params.cover }}
-      <a class="pf-cover" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="/portfolio/covers/{{ .Params.cover }}.svg" alt="" width="480" height="190" decoding="async" loading="lazy"></a>
+      <div class="pf-cover"><img src="/portfolio/covers/{{ .Params.cover }}.svg" alt="" width="480" height="190" decoding="async" loading="lazy"></div>
     {{ else }}
       {{ partial "portfolio/figure.html" . }}
     {{ end }}

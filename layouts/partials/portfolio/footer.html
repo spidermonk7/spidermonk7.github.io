@@ -1,9 +1,13 @@
 <footer class="pf-footer">
   <div class="pf-wrap pf-footer-row">
     <div>© {{ now.Year }} Shaoyang Cui <a class="pf-license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div>
-    <a class="pf-email" href="mailto:sy-cui@pku.edu.cn">sy-cui@pku.edu.cn {{ partial "portfolio/icon.html" "external" }}</a>
+    <div class="pf-contact-address">
+      <a class="pf-email" href="mailto:sy-cui@pku.edu.cn">sy-cui@pku.edu.cn</a>
+      <button type="button" class="pf-copy-email" aria-label="Copy email address" title="Copy email address" hidden>{{ partial "portfolio/icon.html" "copy" }}<span role="status"></span></button>
+    </div>
     <a href="/awards/">Awards</a>
     <a class="pf-top" href="#top">Back to top {{ partial "portfolio/icon.html" "up" }}</a>
   </div>
 </footer>
 {{ if or .IsHome (in (slice "projects" "research") .Params.portfolio_kind) (eq .Section "publication") }}{{ partial "portfolio/figure-dialog.html" . }}{{ end }}
+{{ if or .IsHome (eq .Params.portfolio_kind "research") (eq .Section "publication") }}{{ partial "portfolio/cite-dialog.html" . }}{{ end }}

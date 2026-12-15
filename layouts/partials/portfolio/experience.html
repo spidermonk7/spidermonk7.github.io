@@ -1,0 +1,45 @@
+<div class="pf-about">
+  <aside class="pf-about-person" aria-label="Profile">
+    {{ partial "portfolio/portrait.html" . }}
+    <h2>{{ site.Title }}</h2>
+    {{ partial "portfolio/contact.html" . }}
+    <p>{{ .Params.intro }}</p>
+    <nav class="pf-about-more" aria-label="More about Shaoyang Cui">
+      <a class="pf-text-link" href="{{ partial "portfolio/talks-url.html" . }}">Invited talks {{ partial "portfolio/icon.html" "arrow" }}</a>
+      <a class="pf-text-link" href="/awards/">Awards &amp; activities {{ partial "portfolio/icon.html" "arrow" }}</a>
+    </nav>
+  </aside>
+  <div class="pf-about-cv">
+    {{ range slice (dict "title" "Experience" "items" .Params.appointments) (dict "title" "Education" "items" .Params.education) (dict "title" "Leadership" "items" .Params.leadership) }}
+      <section class="pf-career">
+        <h2>{{ .title }}</h2>
+        <ol role="list">
+          {{ range .items }}
+            <li {{ if not .end }}class="is-current"{{ end }}>
+              <div class="pf-career-heading">
+                <h3>{{ .role }}</h3>
+                <span class="pf-career-dates">
+                  <time datetime="{{ .start }}">{{ time.Format "Jan 2006" (printf "%s-01" .start) }}</time>
+                  – {{ with .end }}<time datetime="{{ . }}">{{ time.Format "Jan 2006" (printf "%s-01" .) }}</time>{{ else }}Present{{ end }}
+                </span>
+              </div>
+              <p>{{ .organization }}{{ with .department }} · {{ . }}{{ end }}</p>
+              {{ with .pi }}<p class="pf-career-pi"><abbr title="Principal investigator">PI</abbr> · {{ . }}</p>{{ end }}
+              {{ with .description }}<p class="pf-career-note">{{ . }}</p>{{ end }}
+              {{ with .courses }}
+                <details>
+                  <summary>Selected courses</summary>
+                  <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+                </details>
+              {{ end }}
+            </li>
+          {{ end }}
+        </ol>
+      </section>
+    {{ end }}
+    <section class="pf-career">
+      <h2>Skills &amp; languages</h2>
+      <dl>{{ range .Params.skills }}<dt>{{ .name }}</dt><dd>{{ .text }}</dd>{{ end }}</dl>
+    </section>
+  </div>
+</div>

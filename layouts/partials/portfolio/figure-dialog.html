@@ -5,4 +5,10 @@
     <button class="pf-figure-close" type="button" aria-label="Close figure">{{ partial "portfolio/icon.html" "close" }}</button>
   </div>
   <div class="pf-figure-scroll"><img alt=""><p role="status" class="pf-figure-message">Loading figure…</p></div>
+  <div class="pf-figure-bar">
+    <button type="button" class="pf-previous" aria-label="Previous figure">{{ partial "portfolio/icon.html" "back" }}</button>
+    <span role="status" class="pf-figure-count"></span>
+    <button type="button" class="pf-next" aria-label="Next figure">{{ partial "portfolio/icon.html" "arrow" }}</button>
+    <a class="pf-figure-link" target="_blank" rel="noopener">Open original {{ partial "portfolio/icon.html" "external" }}</a>
+  </div>
 </dialog>

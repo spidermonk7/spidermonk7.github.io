@@ -12,10 +12,10 @@
 {{ end }}
 </section>
 {{ with .Content }}<div class="pf-archive pf-prose">{{ . }}</div>{{ end }}
-{{ else if eq $kind "notebook" }}{{ partial "portfolio/notebook.html" . }}
+{{ else if eq $kind "notebook" }}{{ partial "portfolio/entries.html" . }}
 {{ else if eq $kind "talks" }}{{ partial "portfolio/talks.html" . }}
-{{ else }}
-<div class="pf-profile-lead">{{ partial "portfolio/portrait.html" . }}<div><p>I study how intelligence emerges and generalizes in biological and artificial systems. My research spans neural computation, theory of mind, and the evaluation of AI agents.</p>{{ partial "portfolio/contact.html" . }}</div></div>
-{{ range .Params.sections }}{{ with .content }}<section class="pf-experience-section"><h2>{{ .title }}</h2><div class="pf-prose">{{ .text | markdownify }}</div></section>{{ end }}{{ end }}
-<div class="pf-profile-links"><a class="pf-button" href="/uploads/CV_English.pdf" target="_blank" rel="noopener">View CV ↗</a><a class="pf-text-link" href="/talks/">Invited talks →</a><a class="pf-text-link" href="/awards/">Awards & activities →</a></div>
-{{ end }}</main>{{ partial "portfolio/footer.html" . }}</body></html>
+{{ else if eq $kind "about" }}{{ partial "portfolio/experience.html" . }}
+{{ end }}
+</main>
+{{ partial "portfolio/footer.html" . }}
+</body></html>

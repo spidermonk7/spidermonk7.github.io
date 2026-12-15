@@ -1,28 +1,58 @@
+.pf-orbits { position: absolute; inset: 0; width: 100%; height: 100%; color: #dead67; pointer-events: none; }
 .pf-neuro-sketches { position: absolute; inset: 0; pointer-events: none; }
-.pf-neuro-sketch { position: absolute; width: 22%; text-align: center; }
-.pf-neuro-sketch img { width: 100%; }
-.pf-neuro-sketch figcaption { color: #c3a880; font: 400 11px/1.3 var(--pf-sans); letter-spacing: .02em; }
-.pf-neuro-sketch--fly { left: -4%; top: 2%; }
-.pf-neuro-sketch--worm { left: -5%; bottom: 9%; }
-.pf-neuro-sketch--fish { right: -7%; top: 10%; width: 25%; }
+.pf-neuro-sketch { position: absolute; display: grid; justify-items: center; align-content: center; width: 21%; min-height: 48px; text-align: center; pointer-events: auto; }
+.pf-neuro-sketch img { width: 100%; transition: scale .25s; }
+.pf-neuro-sketch>span { display: inline-flex; align-items: center; white-space: nowrap; gap: 7px; color: #dbbc90; font: 400 12px/1.35 var(--pf-sans); }
+.pf-neuro-sketch b { color: #f4c276; font: 400 14px/1 var(--pf-sans); }
+.pf-neuro-sketch:is(:hover,:focus-visible) img { scale: 1.09; }
+.pf-neuro-sketch:is(:hover,:focus-visible) span { color: #fff4dd; }
+.pf-neuro-sketch--fly { left: -4%; top: -1%; }
+.pf-neuro-sketch--worm { left: -5%; bottom: 8%; }
+.pf-neuro-sketch--fish { right: -7%; top: 3%; width: 25%; }
 .pf-neuro-sketch--worm img { margin-bottom: -8%; }
 .pf-neuro-sketch--fish img { margin-bottom: -15%; }
-@media(min-width:761px) and (max-width:1100px) {
-  .pf-neuro-sketch--fish { right: -5%; top: 4%; }
-  .pf-neuro-sketch--fly { top: -2%; }
+[data-specimen] :is(.pf-neuro-sketches,.pf-amber-controls,.pf-amber-scene) { visibility: hidden; }
+[data-specimen] .pf-orbits path:nth-of-type(2),[data-specimen] .pf-orbits g g { display: none; }
+.pf-specimen:not([hidden]) { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.pf-specimen .pf-model-back,.pf-specimen a { display: inline-flex; gap: 7px; align-items: center; min-height: 40px; font-size: 13px; color: var(--pf-blue); }
+.pf-specimen .pf-model-back { color: var(--pf-muted); }
+.pf-specimen :is(button,a):hover { color: white; }
+.pf-plate img { width: clamp(180px,22vw,300px); margin: 0 auto; }
+.pf-plate h2 { font-size: clamp(24px,2.1vw,33px); line-height: 1.25; }
+.pf-plate i { font-weight: 400; }
+.pf-plate p { max-width: 285px; margin: 6px auto; color: var(--pf-muted); font-size: 14px; line-height: 1.55; text-wrap: balance; }
+@media(max-width:1100px) {
+  .pf-neuro-sketch--fish { right: -4%; top: -1%; min-width: 89px; }
+  .pf-neuro-sketch--fly { top: -4%; }
   .pf-neuro-sketch--worm { bottom: 4%; }
-  .pf-neuro-sketch figcaption { font-size: 9.5px; }
+  .pf-neuro-sketch>span { font-size: 10px; gap: 4px; }
+  .pf-plate img { width: 176px; }
+  .pf-plate h2 { font-size: 22px; }
+  .pf-plate p { font-size: 13px; max-width: 240px; }
 }
 @media(max-width:760px) {
-  .pf-neuro-sketch--fish { right: -3%; top: 7%; }
-  .pf-neuro-sketch--fly { left: -2%; top: 5%; }
+  .pf-neuro-sketch--fish { right: -1%; top: -3%; min-width: 89px; }
+  .pf-neuro-sketch--fly { left: -2%; top: -3%; min-width: 72px; }
   .pf-neuro-sketch--worm { left: -3%; bottom: 8%; }
-  .pf-neuro-sketch figcaption { font-size: 9px; }
+  .pf-neuro-sketch>span { font-size: 10px; text-shadow: 0 0 4px #080808, 0 0 8px #080808; }
+  .pf-neuro-sketch b { font-size: 12px; }
+  .pf-plate img { width: clamp(118px,39vw,170px); }
+  .pf-plate p { font-size: 12.5px; max-width: 240px; margin-block: 4px; }
+  .pf-specimen { gap: 0; }
+  .pf-specimen .pf-model-back,.pf-specimen a { min-height: 36px; font-size: 12px; }
+  [data-specimen] .pf-orbits { opacity: .3; }
+}
+@media(max-width:370px) {
+  .pf-neuro-sketch--fish { min-width: 0; top: -5%; }
+  .pf-neuro-sketch--fly { top: -5%; min-width: 0; }
+  .pf-neuro-sketch--fly img { width: 85%; }
+  .pf-fish-name { text-transform: capitalize; }
+  .pf-life-stage { display: none; }
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:900px) {
-  .pf-neuro-sketch { animation: pf-neuro-drift 13s ease-in-out infinite alternate paused; }
-  .pf-neuro-sketch--worm { animation-delay: -4s; animation-duration: 17s; }
-  .pf-neuro-sketch--fish { animation-delay: -8s; animation-duration: 15s; }
-  [data-amber-active=true][data-amber-paused=false] .pf-neuro-sketch { animation-play-state: running; }
+  .pf-neuro-sketch img { animation: pf-neuro-drift 13s ease-in-out infinite alternate paused; }
+  .pf-neuro-sketch--worm img { animation-delay: -4s; animation-duration: 17s; }
+  .pf-neuro-sketch--fish img { animation-delay: -8s; animation-duration: 15s; }
+  [data-amber-active=true][data-amber-paused=false] .pf-neuro-sketch img { animation-play-state: running; }
 }
-@keyframes pf-neuro-drift { to { transform: translate(1px,-5px); } }
+@keyframes pf-neuro-drift { to { transform: translate(1px,-4px); } }

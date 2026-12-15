@@ -1,0 +1,10 @@
+<dialog class="pf-cite-dialog" aria-labelledby="citation-heading">
+  <header><h2 id="citation-heading">Citation</h2>
+    <button type="button" aria-label="Close citation" class="pf-cite-close">{{ partial "portfolio/icon.html" "close" }}</button>
+  </header>
+  <pre tabindex="0"><code></code></pre>
+  <div class="pf-cite-options">
+    <a class="pf-text-link" download>{{ partial "portfolio/icon.html" "down" }} Download .bib</a>
+    <button type="button" class="pf-copy-bib">{{ partial "portfolio/icon.html" "copy" }} <span aria-live="polite">Copy BibTeX</span></button>
+  </div>
+</dialog>

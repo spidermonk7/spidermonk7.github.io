@@ -3,12 +3,13 @@
 {{ range where site.RegularPages "Section" "ongoing-projects" }}
   {{ $title := .Params.card_title | default .Title }}
   <article class="pf-project">
+    {{ if $home }}{{ partial "portfolio/project-mark.html" $title }}{{ end }}
     <h3><a href="{{ .Params.external_link | default .RelPermalink }}" {{ if .Params.external_link }}target="_blank" rel="noopener"{{ end }}>{{ $title }} {{ partial "portfolio/icon.html" "external" }}</a></h3>
     <p>{{ .Params.card_summary | default .Params.summary }}</p>
     {{ if $home }}
       {{ with .Resources.GetMatch "featured.png" }}
         {{ $preview := .Resize "1280x webp q85" }}
-        <a class="pf-view-figure" href="{{ .RelPermalink }}" data-figure-src="{{ .RelPermalink }}" data-preview="{{ $preview.RelPermalink }}" data-figure-caption="{{ $title }}" aria-label="View {{ $title }} figure">{{ partial "portfolio/icon.html" "figure" }} <span>View figure</span></a>
+        <a class="pf-view-figure" href="{{ .RelPermalink }}" data-figure-src="{{ .RelPermalink }}" data-preview="{{ $preview.RelPermalink }}" data-figure-caption="{{ $title }}" aria-label="View {{ $title }} figure">{{ partial "portfolio/icon.html" "figure" }} <span>Figure</span></a>
       {{ end }}
     {{ else }}
       {{ partial "portfolio/figure.html" . }}

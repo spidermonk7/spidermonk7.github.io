@@ -1,0 +1,19 @@
+<svg class="pf-project-mark" viewBox="0 0 100 60" width="100" height="60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+  {{ if eq . "InquiTree" }}
+  <path opacity=".58" d="M14 30h12c8 0 7-16 14-16h9m-23 16c8 0 7 16 14 16h9m0-32h13c7 0 7-9 14-9h9m-23 9c7 0 7 9 14 9h9M49 46h13c7 0 7-9 14-9h9m-23 9c7 0 7 9 14 9h9"/>
+  <g fill="#211a11"><circle cx="14" cy="30" r="6"/><circle cx="49" cy="14" r="5"/><circle cx="49" cy="46" r="5"/><circle cx="85" cy="5" r="3"/><circle cx="85" cy="23" r="3"/><circle cx="85" cy="37" r="3"/><circle cx="85" cy="55" r="3"/></g>
+  <path d="M14 30h12c8 0 7-16 14-16h22c7 0 7 9 14 9h9" stroke-width="1.6"/>
+  <g fill="currentColor"><circle cx="14" cy="30" r="2.5"/><circle cx="49" cy="14" r="3"/><circle cx="85" cy="23" r="3"/></g>
+  {{ else if eq . "ClawTrap" }}
+  <g opacity=".5" stroke-dasharray="3 3"><path d="M5 17h20l12 13H5m90 0H63l12-13h20M5 43h20l12-13m58 13H75L63 30"/></g>
+  <path d="M50 5c5 5 13 8 22 9v12c0 14-10 23-22 29-12-6-22-15-22-29V14c9-1 17-4 22-9Z" fill="#1a140d"/>
+  <path d="M50 11c4 4 10 6 16 7v8c0 10-7 18-16 23-9-5-16-13-16-23v-8c6-1 12-3 16-7Z" opacity=".58"/>
+  <path d="M40 30a11 11 0 0 1 20 0 11 11 0 0 1-20 0Z"/><circle cx="50" cy="30" r="3.5" fill="currentColor"/>
+  {{ else }}
+  <g transform="translate(50 3)">
+    <path id="pf-box" d="m0 0 16 8v18l-16 8-16-8V8L0 0Zm-16 8 16 8 16-8M0 16v18" fill="#1b170f"/>
+    <use href="#pf-box" transform="translate(-18 18)"/><use href="#pf-box" transform="translate(18 18)"/>
+    <path fill="currentColor" opacity=".6" stroke="none" d="m0 0 16 8-16 8-16-8zM-34 26l16 8v18l-16-8zm68 0-16 8v18l16-8z"/>
+  </g>
+  {{ end }}
+</svg>

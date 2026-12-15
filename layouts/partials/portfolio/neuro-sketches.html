@@ -1,17 +1,33 @@
-<div class="pf-neuro-sketches" role="group" aria-label="NeuroAI schematic illustrations">
-  <figure class="pf-neuro-sketch pf-neuro-sketch--fly">
-    {{ $img := (resources.Get "profile/neuro/fly.webp").Resize "320x webp q82" }}
-    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Illustrative neural pathways across the two halves of a fruit fly brain." decoding="async">
-    <figcaption>Fruit fly brain</figcaption>
-  </figure>
-  <figure class="pf-neuro-sketch pf-neuro-sketch--worm">
-    {{ $img := (resources.Get "profile/neuro/worm.webp").Resize "320x webp q82" }}
-    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Illustrative nerve ring and cord following the curve of a nematode." decoding="async">
-    <figcaption><i>C. elegans</i></figcaption>
-  </figure>
-  <figure class="pf-neuro-sketch pf-neuro-sketch--fish">
-    {{ $img := (resources.Get "profile/neuro/fish.webp").Resize "320x webp q82" }}
-    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Illustrative brain and spinal pathways inside a zebrafish larva." decoding="async">
-    <figcaption>Larval zebrafish</figcaption>
-  </figure>
+{{- $species := slice
+  (dict "id" "fly" "name" "Fruit fly brain" "latin" "Drosophila melanogaster" "caption" "Trace connections between neurons in an adult fruit fly brain." "source" "FlyWire" "url" "https://flywire.ai/")
+  (dict "id" "worm" "name" "C. elegans" "latin" "Caenorhabditis elegans" "caption" "Explore the nerve ring, motor neurons and synapses of a roundworm." "source" "WormWiring" "url" "https://www.wormwiring.org/")
+  (dict "id" "fish" "name" "Larval zebrafish" "latin" "Danio rerio" "caption" "Follow individual neurons across brain regions in a larval zebrafish." "source" "mapZebrain" "url" "https://mapzebrain.org/") -}}
+<svg class="pf-orbits" viewBox="0 0 600 548" fill="none" aria-hidden="true">
+  <g stroke="currentColor">
+    <circle cx="300" cy="257" r="251" stroke-width="7" stroke-dasharray=".7 12.44" opacity=".32"/>
+    <circle cx="300" cy="257" r="243" stroke-width=".8" stroke-dasharray="213 97 74 165 360 235" opacity=".5"/>
+    <path d="M299 0v14m0 484v16M41 257h15m488 0h15" stroke-width="1.2" opacity=".7"/>
+    <path d="M82 110h34l34 34m370-28h-33l-36 34M81 392h36l33-33" stroke-width=".85" opacity=".62"/>
+    <g fill="#f9cc8b" stroke-width="4" stroke-opacity=".15"><circle cx="150" cy="144" r="2.5"/><circle cx="451" cy="150" r="2.5"/><circle cx="150" cy="359" r="2.5"/></g>
+  </g>
+</svg>
+<div class="pf-neuro-sketches" role="group" aria-label="Explore model organisms">
+  {{ range $species }}
+    {{ $img := (resources.Get (printf "profile/neuro/%s.webp" .id)).Resize "320x webp q82" }}
+    <a class="pf-neuro-sketch pf-neuro-sketch--{{ .id }}" href="{{ .url }}" target="_blank" rel="noopener" data-organism="{{ .id }}" aria-label="Explore {{ .name }}">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" decoding="async">
+      <span>{{ if eq .id "worm" }}<i>{{ .name }}</i>{{ else if eq .id "fish" }}<span class="pf-fish-name"><span class="pf-life-stage">Larval </span>zebrafish</span>{{ else }}{{ .name }}{{ end }}<b aria-hidden="true">+</b></span>
+    </a>
+  {{ end }}
+</div>
+<div class="pf-specimen" hidden>
+  <button class="pf-model-back" type="button">{{ partial "portfolio/icon.html" "back" }} Back to sphere</button>
+  {{ range $species }}
+    <div class="pf-plate" id="specimen-{{ .id }}" hidden>
+      <img data-src="/portfolio/neuro/{{ .id }}.webp" width="480" height="288" alt="{{ .name }} schematic">
+      <h2><i>{{ .latin }}</i></h2>
+      <p>{{ .caption }}</p>
+      <a href="{{ .url }}" target="_blank" rel="noopener">{{ .source }} {{ partial "portfolio/icon.html" "external" }}</a>
+    </div>
+  {{ end }}
 </div>

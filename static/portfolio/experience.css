@@ -1,0 +1,58 @@
+/* Profile and reverse-chronological CV. Keep long organization names fluid. */
+.pf-about { display: grid; grid-template-columns: minmax(250px, 29%) minmax(0, 1fr); align-items: start; gap: 8%; }
+.pf-about-person { display: grid; justify-items: start; align-items: center; gap: 18px; }
+.pf-about-person .pf-profile-photo { width: min(55%, 180px); }
+.pf-about-person h2 { margin-top: 6px; font-size: clamp(32px, 3vw, 40px); letter-spacing: -.045em; }
+.pf-about-person p { font-size: 15px; line-height: 1.75; color: var(--pf-muted); text-wrap: pretty; }
+.pf-about-more { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.pf-career { color: var(--pf-muted); font: 14px/1.6 var(--pf-sans); }
+.pf-career + .pf-career { border-top: 1px solid var(--pf-line); padding-top: 25px; margin-top: 25px; }
+.pf-career h2 { margin-bottom: 18px; font-size: 32px; color: var(--pf-ink); }
+.pf-career ol { list-style: none; margin: 0; padding: 0; }
+.pf-career ol > li { position: relative; padding-left: 24px; }
+.pf-career ol > li:not(:last-child) { padding-bottom: 22px; }
+.pf-career ol > li:not(:last-child)::before { content: ''; position: absolute; left: 4px; top: 12px; bottom: -10px; background: var(--pf-line); width: 1px; }
+.pf-career ol > li::after { content: ''; width: 7px; height: 7px; position: absolute; top: 8px; left: 0; border: 1px solid #a08a6a; border-radius: 50%; background: var(--pf-bg); }
+.pf-career ol > li.is-current::after { background: var(--pf-blue); border-color: var(--pf-blue); }
+.pf-career-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 15px; margin-bottom: 4px; }
+.pf-career h3 { color: var(--pf-ink); font: 500 16px/1.45 var(--pf-sans); letter-spacing: -.015em; text-wrap: pretty; }
+.pf-career-dates { flex-shrink: 0; white-space: nowrap; font: 12px/1.5 var(--pf-mono); color: var(--pf-muted); }
+.is-current .pf-career-dates { color: var(--pf-blue); }
+.pf-career p { text-wrap: pretty; }
+.pf-career .pf-career-note, .pf-career .pf-career-pi { margin-top: 4px; font-size: 13px; }
+.pf-career-pi abbr { text-decoration: none; }
+.pf-career summary { padding: 8px 0 2px; cursor: pointer; color: var(--pf-blue); font-size: 13px; width: fit-content; }
+.pf-career summary:focus-visible { outline: 2px solid var(--pf-blue); outline-offset: 3px; }
+.pf-career ul { margin-block: 8px; padding-left: 18px; }
+.pf-career ul li + li { margin-top: 6px; }
+.pf-career ul a { text-decoration: underline; text-underline-offset: 3px; }
+.pf-career dl { display: grid; grid-template-columns: max-content 1fr; gap: 7px 22px; margin: 0; }
+.pf-career dd { margin: 0; }
+.pf-career dt { color: var(--pf-ink); font-weight: 500; }
+@media (min-width: 901px) and (min-height: 790px) {
+  .pf-about-person { position: sticky; top: calc(var(--pf-nav-height) + 26px); }
+}
+@media (max-width: 900px) {
+  .pf-about { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .pf-about-person { grid-template-columns: minmax(100px, 22%) 1fr; gap: 12px 24px; }
+  .pf-about-person .pf-profile-photo { width: 100%; grid-row: 1 / 5; }
+  .pf-about-person h2 { margin-top: 0; }
+  .pf-about-person p { font-size: 14px; line-height: 1.65; }
+  .pf-about-cv { padding-top: 25px; border-top: 1px solid var(--pf-line); }
+}
+@media (max-width: 600px) {
+  .pf-about { gap: 14px; }
+  .pf-about-person { grid-template-columns: 29% minmax(0, 1fr); gap: 12px 16px; }
+  .pf-about-person .pf-profile-photo { grid-row: 1 / 3; }
+  .pf-about-person h2 { align-self: end; font-size: clamp(27px, 7.5vw, 36px); }
+  .pf-about-person .pf-profile-icons { align-self: start; gap: clamp(5px, 2vw, 12px); }
+  .pf-about-person .pf-profile-icons > a { width: clamp(36px, 10vw, 42px); height: clamp(36px, 10vw, 42px); }
+  .pf-about-person .pf-profile-icons a::after { display: none; }
+  .pf-about-person p, .pf-about-more { grid-column: 1 / -1; }
+  .pf-career h2 { font-size: 28px; }
+  .pf-career ol > li { padding-left: 19px; }
+  .pf-career-heading { flex-direction: column-reverse; }
+  .pf-career ol > li::after { top: 5px; }
+  .pf-career ol > li:not(:last-child)::before { top: 10px; bottom: -8px; }
+  .pf-career .pf-career-dates { font-size: 11.5px; }
+}

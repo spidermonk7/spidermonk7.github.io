@@ -7,7 +7,7 @@
   {{ $folder := .Params.collection_folder }}
   {{ $entries := where site.RegularPages "Section" $folder }}
   <header class="pf-page-intro">
-    <a class="pf-text-link" href="{{ if eq $folder "award" }}/{{ else }}/#notebook{{ end }}">{{ partial "portfolio/icon.html" "back" }} {{ if eq $folder "award" }}Home{{ else }}Notebook{{ end }}</a>
+    <a class="pf-text-link" href="{{ if eq $folder "award" }}/{{ else }}/my-blogs/{{ end }}">{{ partial "portfolio/icon.html" "back" }} {{ if eq $folder "award" }}Home{{ else }}Notebook{{ end }}</a>
     <h1>{{ .Title }}</h1>
     {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
   </header>

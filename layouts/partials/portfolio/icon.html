@@ -10,6 +10,8 @@
   {{ else if eq . "paper" }}<path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8.5 12h7m-7 4h5"/>
   {{ else if eq . "code" }}<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
   {{ else if eq . "project" }}<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+  {{ else if eq . "copy" }}<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>
+  {{ else if eq . "quote" }}<path d="M10 6H4v7h5c0 3-1.4 4.5-4.5 5.5M20 6h-6v7h5c0 3-1.4 4.5-4.5 5.5"/>
   {{ else if eq . "close" }}<path d="m5 5 14 14M19 5 5 19"/>
   {{ end }}
 </svg>

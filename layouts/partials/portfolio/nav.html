@@ -1,17 +1,29 @@
 <a class="pf-skip" href="#main">Skip to content</a>
 <header class="pf-header page-header">
   <nav class="pf-nav pf-wrap" aria-label="Main navigation">
-    <a class="pf-brand" href="{{ if .IsHome }}#top{{ else }}/{{ end }}" aria-label="Shaoyang Cui home"><img width="36" height="36" src="/portfolio/mark.svg" alt="">Shaoyang Cui</a>
+    <a class="pf-brand" href="{{ if .IsHome }}#top{{ else }}/{{ end }}" aria-label="Shaoyang Cui home">
+      <img width="54" height="38" src="/portfolio/signature.svg" alt="">
+      <span>Shaoyang Cui</span>
+    </a>
     <button class="pf-menu-toggle" type="button" aria-expanded="false" aria-controls="pf-menu" aria-label="Toggle navigation">
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 8h20M2 16h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
     </button>
     <div class="pf-menu" id="pf-menu">
       {{ $active := .Params.portfolio_kind | default .Section }}
-      {{ range slice (dict "name" "Home" "id" "top" "sections" (slice "")) (dict "name" "Publications" "id" "publications" "sections" (slice "research" "publication")) (dict "name" "Projects" "id" "projects" "sections" (slice "projects" "ongoing-projects" "project")) (dict "name" "Notebook" "id" "notebook" "sections" (slice "notebook" "post" "grid-cell-notes" "my-blog-collections" "my-failures")) (dict "name" "Talks" "id" "talks" "sections" (slice "talks" "event")) }}
-        <a href="{{ if not $.IsHome }}/{{ end }}#{{ .id }}" data-section="{{ .id }}" {{ if or (and $.IsHome (eq .id "top")) (and (not $.IsHome) (ne .id "top") (in .sections $active)) }}aria-current="location"{{ end }}>{{ .name }}</a>
+      {{ $talks := partial "portfolio/talks-url.html" . }}
+      {{ $items := slice
+        (dict "name" "Home" "id" "top" "url" "/" "sections" (slice "home"))
+        (dict "name" "Publications" "id" "publications" "url" "/papers/" "sections" (slice "research" "publication"))
+        (dict "name" "Projects" "id" "projects" "url" "/ongoing-projects/" "sections" (slice "projects" "ongoing-projects" "project"))
+        (dict "name" "Notebook" "url" "/my-blogs/" "sections" (slice "notebook" "post" "grid-cell-notes" "my-blog-collections" "my-failures"))
+        (dict "name" "Talks" "url" $talks "sections" (slice "talks" "event"))
+        (dict "name" "About" "url" "/experience/" "sections" (slice "about")) }}
+      {{ range $items }}
+        {{ $inPage := and $.IsHome .id }}
+        <a href="{{ if $inPage }}#{{ .id }}{{ else }}{{ .url }}{{ end }}" {{ if $inPage }}data-section="{{ .id }}"{{ else if and $.IsHome (in (slice "Notebook" "Talks") .name) }}data-spy="{{ lower .name }}"{{ end }}
+          {{ if and $.IsHome (eq .id "top") }}aria-current="location"{{ else if and (not $.IsHome) (in .sections $active) }}aria-current="page"{{ end }}>{{ .name }}</a>
       {{ end }}
-      <a href="/experience/" {{ if eq $active "about" }}aria-current="page"{{ end }}>About</a>
-      <a class="pf-nav-cv" href="/uploads/CV_English.pdf" target="_blank" rel="noopener">CV {{ partial "portfolio/icon.html" "external" }}<span class="pf-sr"> (PDF in new tab)</span></a>
     </div>
+    <a class="pf-nav-cv" href="/uploads/CV_English.pdf" target="_blank" rel="noopener">CV {{ partial "portfolio/icon.html" "external" }}<span class="pf-sr"> (PDF in new tab)</span></a>
   </nav>
 </header>

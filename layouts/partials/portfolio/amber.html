@@ -1,8 +1,8 @@
 <div class="pf-model">
   <div class="pf-amber-scene">
     {{ $poster := (resources.Get "profile/amber-fallback.webp").Resize "360x webp q60" }}
-    <img class="pf-amber-fallback" src="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" alt="" fetchpriority="low" decoding="async">
-    <canvas class="pf-amber-canvas" aria-hidden="true" tabindex="-1" role="img" aria-label="Interactive amber holographic sphere" aria-describedby="pf-amber-help"></canvas>
+    <noscript><img class="pf-amber-fallback" src="{{ $poster.RelPermalink }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}" alt="" decoding="async"></noscript>
+    <canvas class="pf-amber-canvas" data-poster="{{ $poster.RelPermalink }}" aria-hidden="true" tabindex="-1" role="img" aria-label="Interactive amber holographic sphere" aria-describedby="pf-amber-help"></canvas>
     <p id="pf-amber-help" class="pf-sr">Drag or use the arrow keys to rotate. Press plus or minus to zoom, Home to reset, or space to pause or resume.</p>
   </div>
   {{ partial "portfolio/neuro-sketches.html" . }}
